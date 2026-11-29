@@ -1,0 +1,321 @@
+# Glossaire du métier (expert-ecom 0.6.0)
+
+Un terme = une définition, en nos mots, avec ce qu'on en fait chez nous. Les anglicismes sont ceux que disent vraiment les opérateurs francophones ; le mot français suit quand il existe. Les chiffres cités ici renvoient aux références qui les étiquettent et les datent. Rédigé le 2026-11-28, revu le 2026-11-28 (termes des recherches H, I, J ajoutés ; CM1, CM2, CM3 ; définitions reprises des recherches réécrites).
+
+## 1. Chiffres et pilotage
+- **ROAS à -20 %** : 0,8 x ROAS d'équilibre ; on perd 20 % de la pub dépensée. Seuil de coupe d'un test chez un formateur (`economie-unitaire.md` §9).
+- **Tranche cible** : ROAS qui laisse 15 à 20 % du prix par commande ; dans la tranche, on ne touche à rien.
+- **Coût par ajout au panier (coût par ATC)** : pub HT / ajouts au panier ; repère de formateur : sous 20 % du panier moyen.
+- **GAGNE, À L'ÉQUILIBRE, PERD** : deuxième mot du verdict d'un P&L, calculé par `pnl.py` sur le bénéfice net ; le premier (LISIBLE, FRAGILE, IRRÉALISTE) juge les données.
+- **Perte réelle d'un test** : pub TTC - CM2 des ventes du test, pas la dépense brute.
+- **CA (chiffre d'affaires)** : tout ce qui est encaissé, avant le moindre coût. Ce n'est ni la marge ni le bénéfice.
+- **CA net** : ventes brutes - remises + port facturé - remboursements (définition unique du pack, celle de `pnl.py` et de `pnl-tableau-de-bord.md` §1). Un litige perdu ne se retire pas du CA : c'est un coût (ligne `litiges`).
+- **GMV** : valeur brute des commandes passées, annulations comprises ; chiffre de vitrine, jamais de pilotage.
+- **TTC / HT** : avec ou sans TVA. En franchise de TVA, le prix affiché est encaissé en entier, sans TVA à reverser (sous réserve du flux d'import, `statut-fiscal-fr.md` §4).
+- **AOV (panier moyen)** : CA / nombre de commandes. Monte par les lots et l'après-paiement, pas par la pub.
+- **COGS** : coût du produit livré (achat + transport fournisseur). Chez nous on y ajoute toujours droits et frais d'import, sinon la marge ment.
+- **Coût complet d'une commande** : COGS + droits + frais de paiement + emballage + provision retours + cotisations (`economie-unitaire.md` §1).
+- **Multiplicateur** : prix de vente / COGS. Repère de tri, jamais une preuve de rentabilité.
+- **Marge brute** : prix - COGS. Trompeuse seule : elle oublie paiement, retours, cotisations.
+- **CM1 (contribution 1)** : CA net - coût du produit livré (achat, TVA fournisseur, port, droits). Le produit est-il achetable ?
+- **CM2 (contribution 2, marge avant pub)** : CM1 - les autres coûts variables (paiement, devise, emballage, provision, litiges) - cotisations. Par commande : le CPA maximal TTC. Dans `pnl.py` : « marge avant marketing ».
+- **CM3 (contribution 3)** : CM2 - pub TTC - contenu. Paie les frais fixes, puis le bénéfice. Quand une formation dit « marge de contribution » sans chiffre, demander laquelle des trois : le mot seul est ambigu, on ne l'emploie pas.
+- **Bénéfice net réel** : ce qui reste du mois après tout, frais fixes compris ; le seul chiffre qui paie un loyer.
+- **Frais fixes** : ce qui tombe chaque mois sans vente (abonnement Shopify, applis, outils).
+- **Point mort** : nombre de commandes du mois qui couvrent les frais fixes (frais fixes / CM3 par commande).
+- **CPA (coût par achat)** : dépense pub / achats. **CPA maximal** : le CPA au-delà duquel chaque vente perd de l'argent.
+- **CPA cible (tCPA)** : CPA visé, donné à la plateforme ; toujours parti du CPA maximal COMPLET moins le profit voulu.
+- **CAC** : coût pour acquérir un client (toutes dépenses d'acquisition). **nCAC** : même chose pour les seuls nouveaux clients (pub TTC / nouveaux clients). **nMER (MER des nouveaux clients)** : CA net des nouveaux clients / pub TTC. **Profit de la première commande** : CM2 de la première commande - nCAC ; négatif = on parie sur le réachat, permis seulement s'il est mesuré (`pnl-tableau-de-bord.md` §1 point 7).
+- **ROAS** : CA attribué par la plateforme / dépense pub. Chiffre de la plateforme, gonflé par l'attribution.
+- **ROAS d'équilibre (BE ROAS, ROAS BE)** : prix x (1 + TVA de pub) / CM2 ; sans TVA de pub, 1 / taux de CM2. Au-dessous, la pub perd. Plus il est bas, plus le produit supporte la pub. **Plancher** : la valeur qu'il ne passe jamais, même à prix infini (`economie-unitaire.md` §4).
+- **CPA plausible** : le coût par achat qu'on peut attendre avant toute donnée, CPM / (1 000 x CTR lien x conversion) ; un plan sous le meilleur cas est IRRÉALISTE (`economie-unitaire.md` §5).
+- **tROAS** : ROAS visé pour dégager le profit voulu.
+- **MER** : CA total / dépense marketing totale, toutes plateformes. Le juge du compte entier ; il ne dépend d'aucune attribution.
+- **MER d'équilibre** : CA / marge avant marketing ; le MER sous lequel le mois perd de l'argent.
+- **RPV (revenu par visiteur)** : CA / sessions. Juge une offre mieux que le taux de conversion.
+- **Profit par visiteur** : marge après coûts variables / sessions. Le juge final d'un test d'offre.
+- **Taux de conversion (CVR)** : commandes / sessions. Ne se lit jamais seul (une offre chère convertit moins et peut gagner plus).
+- **LTV** : ce qu'un client rapporte sur sa vie de client (marge, pas CA, chez nous).
+- **Payback** : temps pour qu'un client rembourse son coût d'acquisition.
+- **Cohorte** : clients acquis la même période, suivis ensemble (réachat, remboursements).
+- **Taux de remboursement (refund rate)** : remboursements / CA. Au-dessus du seuil d'alerte, on arrête de monter la pub.
+- **Tableau de bord** : la feuille de la semaine (MER, CM3, entonnoir, remboursements, litiges, délais, avis) ; `pnl-tableau-de-bord.md`.
+- **P&L (compte de résultat)** : la feuille du mois, du CA au bénéfice net réel.
+- **Trésorerie (cash)** : l'argent réellement disponible sur le compte, pas le CA du mois.
+- **Payout** : versement des ventes par le prestataire de paiement, avec quelques jours de décalage.
+- **Réserve (hold)** : part des encaissements retenue par le prestataire de paiement sur un compte jugé risqué.
+- **Écart détectable (puissance d'un test)** : plus petit écart entre deux versions qu'un test peut voir avec un trafic donné. Sous ce volume, le test est « indicatif » (`economie-unitaire.md` §7, `pnl.py --ecart`).
+- **A/B test** : deux versions montrées EN MÊME TEMPS au même trafic, jugées au profit par visiteur ; un avant/après sur des jours différents n'en est pas un.
+- **Plan de crise** : arrêter la perte, trouver la cause, corriger, relancer seulement après (`tresorerie.md` §5).
+
+- **Paramètres du projet** : plafonds, marchés, origine du fournisseur et statut fiscal propres à une boutique, lus dans ses fichiers, jamais des règles du pack (`parametres-projet.md`).
+- **REFUSÉ par le plafond seul** : produit qui ne tombe qu'au plafond de ROAS écrit du propriétaire, pas au plafond par défaut du pack ; la fiche reste ouverte.
+
+## 2. Produit, recherche et sourcing
+- **Winner (produit gagnant, « winneuse »)** : produit ou créa qui vend en restant rentable et qui dure. Mot de débutant quand il désigne un trésor caché.
+- **Preuve de demande** : signal qu'on paie déjà pour ce produit : pubs qui durent et se multiplient, recherches qui montent, avis nombreux.
+- **Véhicule financier** : capacité d'un produit à payer sa pub (marge, panier, récurrence, litiges, saison).
+- **Spy (ad spy, outil d'espionnage)** : outil qui montre les pubs et boutiques des autres. Chez nous : bibliothèque Meta et Creative Center gratuits d'abord.
+- **Ad Library (bibliothèque publicitaire Meta)** : registre public des annonces en cours ; dans l'UE, il montre aussi une portée approximative.
+- **Creative Center (TikTok)** : outil gratuit de TikTok qui montre pubs, produits et tendances par pays.
+- **Top spender** : le plus gros payeur de pub d'une niche ; on lit ce qu'il garde actif.
+- **Shop en scaling** : boutique qui ajoute des annonces semaine après semaine ; signe qu'elle gagne de l'argent.
+- **Niche** : groupe de clients et de produits liés par un même désir ou problème.
+- **TAM** : nombre de personnes qui ont ce désir ou ce problème dans le pays visé.
+- **Evergreen** : se vend toute l'année. Contraire : saisonnier (un accessoire de ski).
+- **Saturé** : marché où les mêmes promesses tournent partout ; se mesure au stade de sophistication, pas au nombre de vendeurs.
+- **Différenciation** : la phrase qui dit pourquoi ce produit plutôt qu'un autre (marché, angle ou mécanisme).
+- **Red flag** : défaut qui élimine un produit même bien noté (taille complexe, promesse santé, copie de marque, une seule saison sans plan).
+- **SKU** : référence vendable (un produit ou une variante).
+- **Variante** : déclinaison d'un même produit (tête, couleur, taille).
+- **Fournisseur** : celui qui fabrique ou revend le produit. **Usine** : la source réelle, souvent en Chine.
+- **AliExpress, Alibaba, 1688, Taobao** : places chinoises de détail et de gros ; AliExpress pour tester, les autres via un agent.
+- **Agent (de sourcing)** : intermédiaire en Chine qui achète, contrôle, emballe et expédie ; utile dès que les ventes sont régulières.
+- **Dropshipping (expédition directe)** : le fournisseur envoie au client sans stock chez le vendeur ; le vendeur reste responsable de tout.
+- **Devis (quote)** : prix complet produit + transport + délais, demandé par écrit.
+- **MOQ** : quantité minimale de commande d'une usine.
+- **Échantillon (sample)** : le produit commandé pour soi avant de le vendre ; non négociable chez nous.
+- **QC (contrôle qualité)** : contrôle d'un lot avant envoi (photos, unités testées, tolérance de défauts écrite).
+- **Stock tampon** : quelques centaines d'unités payées d'avance et gardées chez l'agent ou dans un entrepôt ; délai plus court, cash immobilisé.
+- **3PL (logisticien)** : prestataire qui stocke et expédie depuis le pays de vente.
+- **Fulfillment** : préparation et envoi des commandes.
+- **Délai réel** : délai commande-réception mesuré soi-même ; c'est lui qu'on affiche (pire cas), jamais celui du fournisseur.
+- **Private label (marque propre) / white label (marque blanche)** : produit standard d'usine vendu sous son nom / même produit vendu par plusieurs marques.
+- **MRR** : revenu mensuel récurrent (abonnement). **Churn** : désabonnement. **Rebill** : prélèvement suivant.
+- **Take rate** : part des acheteurs qui choisissent l'abonnement.
+- **Dunning** : relance des paiements récurrents échoués.
+- **Time to market** : le moment du produit. Bon s'il monte depuis peu dans le pays visé, ou s'il revient à la même saison les années passées (lu par les dates de début et de fin des pubs).
+- **Produit à cashflow** : produit dont la demande est prouvée chez des concurrents récents et moyens, reproductible en partant de zéro ; s'oppose au produit tenu par une marque géante.
+- **Content research** : recherche des contenus et des concurrents sur les places de marché et bibliothèques de pubs, pour PROUVER la demande et repérer des concepts ; jamais pour récupérer leurs visuels.
+- **Kalodata** : outil payant de données de ventes de TikTok Shop US ; ne dit rien de l'Europe.
+- **Boutique de niche brandée** : une niche, plusieurs produits, une marque ; « sous-nicher » = la recentrer ensuite sur le type de produit qui marche le mieux.
+
+- **Personne responsable (cosmétique)** : personne établie dans l'UE qui répond de la conformité d'un cosmétique (rapport de sécurité, CPNP) ; en marque blanche, la boutique par défaut, sauf mandat écrit du laboratoire (`reglementation-par-type.md` §2).
+- **DEEE** : filière de reprise des déchets d'équipements électriques ; le producteur adhère à un éco-organisme agréé (`reglementation-par-type.md` §3).
+- **Palier composition** : palier qui ajoute un complément d'usage au produit (harnais + laisse) au lieu d'une deuxième unité (`ecom-offre/references/couts-par-palier.md` §6).
+
+## 3. Client et copy
+- **Avatar (persona)** : portrait du client type, tiré d'avis réels comptés, jamais imaginé.
+- **Verbatim** : phrase exacte d'un client, copiée telle quelle.
+- **Review mining (fouille d'avis)** : on lit des avis, on les code et on les compte (n/N) ; sortent les mots du client, ses désirs, ses freins.
+- **VOC (voix du client)** : l'ensemble des mots réels du client.
+- **Désir principal** : ce que le client veut vraiment obtenir ou ressentir.
+- **Pain point (douleur)** : gêne ressentie, écrite comme une scène datée.
+- **Scène de vie** : moment précis, avec des gens autour, où le désir ou le problème apparaît.
+- **Point A / point B** : situation de départ / situation voulue ; le produit est le passage.
+- **Dream outcome (résultat rêvé)** : le point B raconté en détail.
+- **Trigger moment (déclencheur)** : ce qui fait chercher une solution cette semaine-là.
+- **Objection** : ce qui retient d'acheter ; la n°1 se traite au bouton.
+- **Croyance limitante** : idée qui bloque l'achat.
+- **Coupable (villain, ennemi)** : ce qui explique l'échec des tentatives du client, sans l'accuser lui.
+- **Mécanisme (unique)** : pourquoi ça marche ; nommé, court, vrai. UMP = mécanisme du problème, UMS = de la solution.
+- **Niveau de conscience (N1 à N5)** : du client qui n'a pas conscience de son problème à celui qui connaît le produit et n'attend plus que l'offre.
+- **Stade de sophistication (1 à 5)** : usure des promesses du marché ; dit le registre du titre.
+- **Angle** : désir, scène ou public mis en avant pour un même produit. FROID = pub à froid, PAGE = repris sur la page.
+- **Gap** : plainte récurrente des clients des concurrents (avis moyens) que personne ne règle encore.
+- **Copywriting (copy)** : écrire pour vendre ; « le copy » = le texte.
+- **Hook (accroche)** : ce qui fait s'arrêter le pouce, dans la première image et les premiers mots.
+- **Headline / subheadline** : titre / sous-titre.
+- **Lead (ouverture)** : ce qui suit le hook et confirme au lecteur qu'il est au bon endroit.
+- **Body (corps)** : le développement qui fait vendre.
+- **CTA (appel à l'action)** : le geste demandé au lecteur, écrit sur le bouton ou dit à la fin.
+- **USP** : ce qui distingue le produit, en une phrase prouvable.
+- **Big idea** : idée centrale neuve qui porte une campagne entière.
+- **Callout** : hook qui appelle une personne par sa situation, jamais par un attribut personnel.
+- **Pattern interrupt (rupture)** : élément inattendu qui casse le défilement.
+- **Bullet (puce)** : ligne de bénéfice. **Fascination** : puce qui promet une information et pique la curiosité.
+- **Microcopy** : petits textes d'interface (bouton, ligne sous le bouton, erreur, page merci).
+- **Social proof (preuve sociale)** : ce que d'autres clients montrent ou disent ; jamais fabriquée.
+- **Swipe file** : dossier d'exemples gagnants qu'on étudie pour leur mécanique ; on n'en reprend aucun mot.
+- **Copy-meaning** : garder la structure d'un script à nous qui a marché et changer les mots du produit.
+- **AI slop** : texte bâclé qui sent l'IA (triplets d'adjectifs, formules creuses).
+- **Champ lexical du client** : liste des mots exacts que les clients répètent, gardée à part dans l'étude et réutilisée telle quelle dans les pubs et la page.
+- **Marketing research (document cible vivant)** : l'étude de cible qu'on complète en continu (nouveaux avis, SAV, formulaire après achat), datée, relue avant chaque lot de créas.
+
+## 4. Offre et boutique
+- **Upsell après paiement (post-purchase)** : offre en un clic après le paiement ; se chiffre avec ses droits de douane et la limite de 150 € par colis (`economie-unitaire.md` §9).
+- **Advertorial** : page qui imite un article ; légale seulement marquée « publicité », avec un vrai auteur et sans allégation interdite.
+- **Listicle** : page « N raisons de... » ; chaque raison illustrée d'un type d'image différent.
+- **Offre** : le paquet complet qu'on vend autour du produit (paliers, port, garantie, bonus, raison datée d'acheter maintenant) ; écrite dans OFFRE.md.
+- **Paquet de valeur (offer stack)** : produit + bonus + garantie + livraison présentés ensemble.
+- **Palier (quantity break)** : option de quantité dans la buybox. **Repoussoir** : palier 1 peu attirant. **Ancrage** : palier haut, point de comparaison.
+- **Bundle (lot)** : plusieurs unités ou produits vendus ensemble ; de quantité (prix qui baisse) ou de valeur (avantages ajoutés).
+- **BOGO (1+1)** : un acheté, un offert. **Mix and match** : lot composé de variantes différentes.
+- **Présélection** : le palier coché par défaut ; chez nous, la plus forte marge en euros par commande parmi les lots qu'un acheteur ordinaire veut.
+- **Upsell** : offre de plus ou plus chère. **Cross-sell** : produit complémentaire. **Downsell** : offre moins chère après un refus.
+- **Order bump** : petit ajout proposé juste avant de payer ; la case reste décochée (pratiques-refusees.md §2).
+- **Post-purchase (après paiement)** : offre entre le paiement et la confirmation.
+- **TYP (page de remerciement)** et **page de suivi** : pages vues par tous les acheteurs, donc précieuses.
+- **Decoy (leurre)** : palier peu intéressant posé à côté d'un autre pour que celui-ci paraisse évident ; le chiffre doit rester vrai.
+- **Anchoring (ancrage de prix)** : le premier prix vu sert d'étalon aux suivants ; seul un vrai prix pratiqué sert d'ancre.
+- **Prix de référence** : prix le plus bas pratiqué les 30 jours avant une réduction ; base légale de tout prix barré.
+- **Risk reversal (inversion du risque)** : garantie qui fait porter le risque au vendeur.
+- **Mystery gift (cadeau surprise)** : cadeau non dévoilé ; il doit exister et être annoncé honnêtement.
+- **Scarcity (rareté)** : stock, série ou date réellement limités. **Drop** : série limitée annoncée avec sa date.
+- **Q4 / Q5 / BFCM** : octobre-décembre / 26 décembre à mi-janvier / Black Friday et Cyber Monday.
+- **PDP** : fiche produit. **PLP** : page de collection. **LP** : page d'arrivée.
+- **Above the fold (premier écran)** : ce qui se voit sans défiler ; chez nous mesuré à 390 x 844 px.
+- **Buybox** : bloc prix, paliers, variantes, bouton et réassurance.
+- **Sticky ATC** : barre d'achat qui reste à l'écran.
+- **Skip cart** : bouton qui saute le panier vers le paiement.
+- **Listicle** : page en liste ou classement. **Advertorial (publireportage)** : pub rédigée comme un article, identifiable comme publicité. **Hybride** : l'un des deux avec la buybox dedans.
+- **Pré-lander** : page intermédiaire avant la fiche.
+- **VSL** : vidéo de vente longue qui explique le mécanisme.
+- **CRO** : travail d'amélioration de la conversion. **A/B test** : deux versions, une variable, trafic partagé.
+- **Heatmap** : carte des clics et du défilement.
+- **One-product store** : boutique bâtie sur un produit et ses variantes. **General store** : catalogue sans lien. **Boutique de niche** : une niche, plusieurs produits, une identité.
+- **DTC / D2C** : la marque vend en direct sur son site.
+- **Thème** : gabarit Shopify ; on modifie toujours une copie non publiée.
+- **Add-on (option de panier)** : petit service payant ajouté au panier (envoi prioritaire, emballage cadeau, garantie étendue). Toujours décoché par défaut, avec un vrai service derrière (`pratiques-refusees.md` §2).
+- **Barre de progression** : jauge du panier vers la livraison offerte ou un cadeau ; le seuil vient d'OFFRE.md.
+- **Liste prioritaire (VIP)** : clients ou inscrits prévenus avant une opération (accès anticipé) ; à préparer avant le Black Friday.
+- **Black November** : plusieurs offres successives en novembre, sur des produits DIFFÉRENTS, au lieu d'une remise de plus en plus forte sur le même produit.
+- **Page de collection** : page qui présente plusieurs produits ou variantes ; utile quand un produit a beaucoup de variantes à montrer.
+- **Rollouts (Shopify)** : outil natif pour programmer et tester un changement de thème ou de paiement sur une part du trafic ; expériences A/B selon le plan (`economie-unitaire.md` §7).
+
+## 5. Pub et créa
+- **Vue de la page de destination (landing page view)** : clic qui a vraiment chargé la page ; vues / clics lien = part des clics qui deviennent une session (`clic_session_pct`, 75 % par défaut avant données).
+- **Portée** : nombre de personnes touchées ; un test se juge sur la portée achetée autant que sur les euros.
+- **Créa (créative)** : la pub elle-même (vidéo, image, carrousel). **Statique** : pub en image fixe.
+- **Concept** : idée de pub (angle + personne + format). **Itération** : même concept, une seule variable changée.
+- **Batch** : lot de créas lancées ensemble ; un seul type de batch par campagne.
+- **UGC** : vidéo tournée par un client ou un créateur ; payée, elle dit « Publicité ».
+- **Founder ad** : pub où le fondateur parle. **Mashup** : montage de plusieurs extraits (droits à vérifier).
+- **Unboxing, avant/après, split screen, POV, GRWM** : formats courants (déballage, comparaison, écran partagé, point de vue, prépare-toi avec moi).
+- **Hook rate (thumbstop)** : part des affichages regardés 3 s (Meta) ou 2 s (TikTok) ; jamais comparés entre plateformes.
+- **Hold rate** : part des spectateurs accrochés qui restent.
+- **CTR** : taux de clic ; distinguer clic sur le lien et clic sur tout.
+- **CPM** : coût pour mille affichages. **CPC** : coût par clic.
+- **ATC / IC** : ajout au panier / paiement commencé.
+- **Fatigue créative** : baisse d'une pub trop vue. **Faux winner** : bon ROAS sur une dépense minuscule.
+- **TOFU / MOFU / BOFU** : créa qui accroche et éduque à froid / hybride / qui récolte (offre, preuve).
+- **Funnel (tunnel, entonnoir)** : le parcours de la pub au paiement ; dans Shopify, sessions, ajouts au panier, paiements commencés, commandes. Le taux le plus faible désigne le maillon à réparer.
+- **Broad (ciblage large)** : pays et âge seulement ; la créa fait le ciblage.
+- **Retargeting (reciblage)**, **custom audience**, **lookalike** : audiences de gens déjà venus, de clients, ou qui leur ressemblent.
+- **ABO / CBO** : budget par ensemble de pubs / par campagne (budget de campagne Advantage+).
+- **Advantage+ sales** : campagne automatique de Meta, qui remplace l'ancienne ASC.
+- **Cost cap / bid cap** : objectif de coût moyen / plafond strict par enchère ; pas pour un petit budget.
+- **Phase d'apprentissage** : période où la plateforme cherche ; une grosse modification la relance.
+- **Scaling** : montée du budget, vertical (plus sur la même chose) ou horizontal (nouveaux angles, pages, publics).
+- **Kill (couper)** : arrêter une pub selon une règle écrite avant le test.
+- **Post ID** : identifiant d'une publication ; dupliquer par post ID garde likes et commentaires.
+- **Spark Ads (TikTok) / pubs partenaires (Meta)** : la marque paie la diffusion d'un post publié sous le nom du créateur, qui a donné un code ou un accès.
+- **BM (Business Manager)** : espace qui regroupe comptes pub, pages et pixels ; un seul, au vrai nom.
+- **Pixel / CAPI** : envoi des actions du site à la plateforme, par le navigateur / par le serveur.
+- **UTM** : paramètres ajoutés à l'adresse du lien ; Shopify les lit pour attribuer la vente à une pub.
+- **Attribution** : règle qui attribue une vente à une pub (fenêtre de clic, de vue) ; source du ROAS gonflé.
+- **Media buyer** : celui qui achète l'espace et règle les campagnes. **Creative strategist** : celui qui décide angles, briefs, itérations.
+- **Organique** : publications non payées des comptes de la boutique.
+- **TikTok Shop** : vente intégrée à TikTok, avec ses commissions et ses conditions.
+- **Taux de gagnantes (hit rate)** : part des créas testées qui deviennent rentables ; se lit sur un gros lot, jamais sur 5 créas.
+- **Produit compatible statiques (static friendly)** : produit qui se vend avec des images fixes, pas seulement en vidéo ; se juge au taux de gagnantes d'un lot de statiques.
+- **Rushs, plans de coupe (B-roll)** : séquences brutes à monter ; un brief UGC commande des rushs (plusieurs accroches, plans, appels à l'action), avec cession de droits écrite.
+- **Mashup** : vidéo montée à partir de plusieurs sources ; seulement avec nos rushs ou des contenus sous licence.
+- **Micro-trottoir** : format de vraies personnes interrogées dans la rue ; accord écrit de chacune.
+- **Marketing négatif** : avouer une limite du produit ou ce qu'il ne fait pas, pour gagner la confiance ; doit rester vrai.
+- **Appât à interaction (engagement bait)** : contenu qui réclame like, partage ou commentaire sans rapport avec sa valeur ; déclassé par Meta.
+- **Page satellite** : page qui se fait passer pour un tiers (médecin, journal, artisan inventé) pour diffuser les pubs d'une marque ; refusée.
+- **Compte publicitaire d'agence** : compte pub loué par une agence partenaire ; capacité seulement, jamais pour passer des pubs refusées.
+- **Attribution tardive** : ventes rattachées à une pub un ou plusieurs jours après ; relire les ensembles coupés récemment avant de conclure.
+- **Mots masqués (modération)** : liste de mots dont les commentaires sont cachés ; insultes, spam, liens seulement, jamais les plaintes de clients.
+
+- **GMV Max** : seul type de campagne des pubs TikTok Shop depuis juillet 2025 ; automatise produits, placements et vidéos sur un objectif de retour (`ecom-ads/references/organique.md` §8).
+- **Seeding** : envoi de produits sans contrat de publication à des micro-créateurs pour obtenir des vidéos spontanées (`ecom-ads/references/ugc-createurs.md` §1 bis).
+- **Location fees (frais de pays Meta)** : frais ajoutés à la dépense affichée selon le pays de l'audience (France 3 %, depuis le 01/07/2026) (`regles-datees.md`).
+
+## 6. Google
+- **Merchant Center (MC)** : outil Google qui reçoit le catalogue. **Flux (feed)** : une ligne par variante. **Flux secondaire** : feuille qui corrige des attributs sans toucher Shopify.
+- **Fiches gratuites (free listings)** : apparition gratuite dans Shopping une fois le flux approuvé.
+- **GTIN (EAN-13)** : code-barres ; jamais inventé. **MPN** : référence fabricant. **identifier_exists** : dit qu'aucun code n'existe.
+- **Refus / suspension / avertissement** : un produit bloqué / tout le compte bloqué / délai avant blocage.
+- **Représentation trompeuse (misrepresentation)** : cause de suspension la plus redoutée.
+- **Custom labels** : 5 champs libres pour classer les produits (marge, saison).
+- **Shopping standard / PMax** : campagne Shopping classique contrôlée / campagne automatique sur tous les espaces Google.
+- **Search marque** : campagne sur les recherches du nom de la boutique, séparée du reste.
+- **CSS** : partenaire européen de comparaison qui diffuse les annonces Shopping avec un CPC réduit.
+- **Consent Mode v2** : transmission du consentement cookies à Google, obligatoire dans l'EEE.
+- **Annotation de prix barré (Google)** : prix d'origine affiché par Google à côté du prix soldé ; règles propres à Google en plus du droit français (détail : ecom-google).
+- **Termes de recherche** : requêtes réellement tapées avant un clic Shopping ; on s'en sert pour réécrire les 3 premiers mots des titres, marque retirée.
+- **product_highlight / product_detail** : champs du flux pour les points forts et les caractéristiques nom-valeur ; souvent laissés vides.
+
+## 7. Rétention, paiement, SAV
+- **Flow** : suite d'e-mails qui part seule après un geste du client (inscription, panier laissé, achat). **Campagne** : un envoi daté, à toute une liste.
+- **Panier abandonné / paiement abandonné / navigation abandonnée** : trois relances différentes, à ne pas confondre.
+- **Winback** : relance d'un client inactif. **Sunset** : retrait des inactifs de la liste.
+- **Opt-in / double opt-in / soft opt-in** : accord préalable / confirmé par clic / exception du client existant.
+- **RPR (revenu par destinataire)** : CA d'un envoi / destinataires ; remplace le taux d'ouverture.
+- **SPF, DKIM, DMARC** : enregistrements qui prouvent qu'un e-mail vient du domaine de la boutique.
+- **Délivrabilité** : capacité des e-mails à arriver en boîte de réception.
+- **PSP** : prestataire de paiement (Shopify Payments, PayPal, Stripe).
+- **Descripteur bancaire** : nom affiché sur le relevé du client ; non reconnu, il déclenche des litiges.
+- **Chargeback (rétrofacturation)** : contestation d'un paiement auprès de la banque ; compte même gagné.
+- **Representment** : dossier de défense du marchand. **Friendly fraud** : client qui conteste un achat bien fait.
+- **Alerte pré-litige** : signal reçu avant un chargeback, qui permet de rembourser à temps.
+- **VAMP** : seuils de Visa sur le taux de litiges et de fraude d'un marchand ; au-dessus, frais et risque de fermeture.
+- **COD** : paiement à la livraison.
+- **SAV** : service client ; un ticket sans réponse 48 h devient un litige.
+- **Message de service client (PayPal)** : court texte (comment joindre la boutique, sous quel délai) montré au client juste avant qu'il conteste ; le propriétaire le règle dans son compte PayPal.
+- **Réclamation PayPal** : litige passé au stade où PayPal tranche ; sans réponse du vendeur sous 10 jours, clos en faveur de l'acheteur (ESTIMÉ, aide PayPal).
+- **Synchro du suivi** : envoi automatique des numéros de suivi au prestataire de paiement ; réduit litiges et retenues de fonds.
+
+## 8. Légal, fiscal, marque
+- **Personne responsable (cosmétique)** : personne établie dans l'UE sans qui un cosmétique ne se vend pas ; elle tient le rapport de sécurité et notifie le produit au portail **CPNP** avant la vente.
+- **RLL (ODR)** : ancienne plateforme européenne de règlement en ligne des litiges, fermée ; son lien obligatoire dans les CGV a disparu le 20/07/2025.
+- **1447-C-SD** : déclaration initiale de CFE, à poster au SIE avant le 31/12 de l'année de création pour être exonéré cette année-là.
+- **Fonction de rétractation** : outil gratuit en ligne pour se rétracter, obligatoire depuis le 19/06/2026 (L.221-21).
+- **Micro-entreprise (EI au régime micro)** : statut simplifié ; cotisations sur le CA encaissé, aucune charge déductible.
+- **EI** : entrepreneur individuel ; mention obligatoire avec le nom sur les documents.
+- **SIRET** : numéro d'établissement ; sans lui, pas de vente.
+- **Cotisations sociales** : pourcentage du CA encaissé versé à l'URSSAF.
+- **ACRE** : aide qui réduit les cotisations du début d'activité, sous conditions et sur demande.
+- **Versement libératoire** : impôt sur le revenu payé en pourcentage du CA, sur option.
+- **CFE** : impôt local des entreprises.
+- **Franchise en base de TVA** : pas de TVA facturée ni récupérée sous un seuil de CA.
+- **TVA à l'import** : TVA due sur un bien venu d'un pays tiers.
+- **IOSS** : guichet unique qui permet de collecter la TVA d'import à la vente pour les envois de 150 € ou moins.
+- **OSS** : guichet unique de TVA pour les ventes à distance vers d'autres pays de l'UE.
+- **SIE** : service des impôts des entreprises ; c'est lui qu'on interroge par écrit.
+- **De minimis** : seuil sous lequel un pays n'applique pas de droits ; suspendu aux États-Unis (`marche-pays.md`).
+- **Droit forfaitaire UE de 3 € et frais de traitement de 2 €** : par catégorie d'article et par colis importé (`economie-unitaire.md`).
+- **GPSR** : règlement européen sur la sécurité des produits ; exige un opérateur responsable établi dans l'UE.
+- **Opérateur économique responsable** : fabricant UE, importateur ou mandataire qui répond du produit dans l'UE.
+- **EPI** : équipement de protection individuelle, à marquage CE ; une promesse de protection peut y faire entrer un produit.
+- **Garantie légale de conformité** : 2 ans, gratuite, obligatoire ; jamais présentée comme un avantage.
+- **Garantie commerciale** : avantage en plus, écrit, qui ne remplace pas la légale.
+- **Droit de rétractation** : 14 jours pour renoncer à un achat à distance ; fonction en ligne obligatoire depuis le 19/06/2026.
+- **CGV** : conditions générales de vente. **Mentions légales** : identité du vendeur, obligatoire.
+- **Médiateur de la consommation** : recours amiable que le vendeur doit proposer et afficher ; gratuit pour le client, payant pour le vendeur (adhésion à un médiateur référencé, `outils-couts.md` §3 : dépense soumise à l'accord du propriétaire).
+- **Pratique commerciale trompeuse** : tromperie sur le produit, le prix, la rareté ou les avis ; certaines sont interdites en toutes circonstances.
+- **Loi Toubon** : la publicité vendue en France emploie le français.
+- **DMCA / plainte pour droit d'auteur** : retrait de contenus ou de boutique pour contenu copié.
+- **Marque verbale / figurative** : le mot seul / le dessin du logo.
+- **Classe de Nice** : catégorie de produits d'un dépôt de marque.
+- **Antériorité** : marque, société ou domaine plus ancien qui bloque un nom.
+- **® / ™** : marque enregistrée (interdit avant enregistrement) / revendiquée (libre).
+- **IDU** : identifiant unique d'un metteur sur le marché inscrit à une filière REP (textile, emballages), porté dans les CGV.
+- **REP** : responsabilité élargie du producteur ; le metteur sur le marché paie la fin de vie de ses produits via un éco-organisme.
+- **Autoliquidation** : l'acheteur déclare et paie lui-même la TVA d'un service acheté à l'étranger ; en franchise, sans pouvoir la déduire.
+- **Transfert des risques** : moment où la perte du colis cesse d'être à la charge du vendeur : la prise de possession physique par le client (L.216-2, `legal-vente-fr.md` §1).
+- **Notification DSA** : signalement d'un contenu illicite à un hébergeur au titre de l'art. 16 du règlement sur les services numériques ; sert contre une boutique clone.
+- **Site clone** : boutique qui copie nom, logo et photos d'une marque et prend des commandes sans livrer.
+- **Déclaration de non-condamnation** : pièce sur l'honneur d'une immatriculation commerciale (art. A.123-51 du Code de commerce) ; rien à voir avec un colis perdu.
+- **Sales tax** : taxe de vente américaine ou canadienne, fixée par État ou province, ajoutée au prix affiché et collectée par le vendeur pour l'État ; pas une TVA (`marches-monde.md` §3).
+- **Nexus** : lien assez fort avec un État américain (ventes, stock, employés) pour devoir y collecter la sales tax ; seuil économique courant de 100 000 USD de ventes.
+- **GST** : taxe sur les biens et services (Australie 10 %, Nouvelle-Zélande 15 %, Canada fédéral 5 %) ; équivalent de la TVA.
+- **De minimis** : seuil de valeur sous lequel un colis entre sans droits de douane ; suspendu aux États-Unis pour tous les pays depuis 2025.
+- **UKCA** : marquage de conformité du Royaume-Uni ; le marquage CE reste accepté pour de nombreux produits (à relire par catégorie).
+- **CPSIA** : loi américaine sur la sécurité des produits pour enfants (essais en laboratoire, certificat, plomb, phtalates).
+- **Prop 65** : loi de Californie qui exige un avertissement avant l'achat pour un produit contenant une substance listée.
+- **Impressum** : mentions légales complètes exigées d'une boutique allemande, accessibles en deux clics.
+- **LUCID** : registre allemand des emballages ; enregistrement obligatoire avant d'envoyer des emballages à un client allemand.
+- **CASL** : loi canadienne anti-pourriel, consentement exprès ou tacite documenté pour tout message commercial.
+- **TCPA** : loi américaine qui encadre les SMS et appels de prospection (consentement écrit préalable).
+- **Taxe en sus** : taxe ajoutée au total du panier au lieu d'être incluse dans le prix (États-Unis, Canada).
+- **Position prudente** : valeur de calcul prise au pire cas quand un paramètre n'est pas écrit, jamais présentée comme une décision (`parametres-projet.md` §0).
+- **Nexus physique** : présence dans un État américain (stock dans un entrepôt ou un 3PL, bureau, employé) qui oblige à collecter la sales tax dès la première vente dans cet État, sans seuil (`marches-monde.md` §3).
+- **Importateur déclarant (importer of record)** : personne ou société qui dédouane la marchandise et paie les droits ; à nommer sur tout devis « DDP ».
+- **Code HTS** : code tarifaire américain à 10 chiffres qui fixe le droit normal d'un produit ; lu sur hts.usitc.gov et confirmé par un courtier.
+- **Drawback** : remboursement partiel des droits de douane américains payés sur un stock ensuite réexporté, sous conditions.
+- **Formulaire 5472** : déclaration annuelle à l'IRS d'une LLC américaine détenue par un étranger, jointe à une 1120 pro forma ; pénalité de 25 000 USD par oubli (ESTIMÉ, `statut-fiscal-fr.md` §11 bis).
+- **Impôt sur le bénéfice** (`impot_profit_pct` de `pnl.py`) : impôt d'une société, LLC ou Ltd calculé sur le bénéfice, jamais sur le chiffre d'affaires ; il ne change pas le CPA maximal.
+- **CPSC eFiling** : déclaration électronique du certificat de conformité d'un produit à l'entrée aux États-Unis, depuis le 08/07/2026 (ESTIMÉ).

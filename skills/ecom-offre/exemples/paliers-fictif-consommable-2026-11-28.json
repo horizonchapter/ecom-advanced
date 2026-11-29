@@ -1,0 +1,153 @@
+{
+ "objet": "CAS FICTIF : soin capillaire en pot, forfaits 1, 2 et 4 pots, trafic général payé. Valeurs inventées pour montrer la forme, jamais des faits ; frais de paiement, cotisations et estimations de CPA copiés du gabarit du skill. Lancer avec --pire-cas-tva.",
+ "achat_unite": {
+  "valeur": 4.2,
+  "etiquette": "HYPOTHÈSE",
+  "source": "cas fictif du 28/11/2026"
+ },
+ "paiement_pct": {
+  "valeur": 2.18,
+  "etiquette": "HYPOTHÈSE",
+  "source": "gabarit pondéré 20 % PayPal de la base, à relire dans la sortie du script"
+ },
+ "paiement_fixe": {
+  "valeur": 0.27,
+  "etiquette": "HYPOTHÈSE",
+  "source": "idem"
+ },
+ "paiement_fixe_ajout": {
+  "valeur": 0.27,
+  "etiquette": "HYPOTHÈSE",
+  "source": "cas fictif du 28/11/2026"
+ },
+ "provision_pct": {
+  "valeur": 5,
+  "etiquette": "HYPOTHÈSE",
+  "source": "provision retours seuls avant données ; litiges bancaires dans le bloc litiges"
+ },
+ "litiges": {
+  "taux_pct": {
+   "valeur": 1,
+   "etiquette": "HYPOTHÈSE",
+   "source": "part de commandes contestées, prudence d'opérateur pour une boutique neuve avec retour « non portée » ; part réelle lue dans Shopify dès 30 commandes"
+  },
+  "frais": {
+   "valeur": 15,
+   "etiquette": "VÉRIFIÉ",
+   "source": "aide Shopify, processus de rétrofacturation, France 15 EUR, rendus si la contestation est gagnée, lu le 28/11/2026"
+  },
+  "perte_pct_encaisse": {
+   "valeur": 100,
+   "etiquette": "HYPOTHÈSE",
+   "source": "pire cas : contestation perdue, encaissé repris, produit non rendu"
+  }
+ },
+ "cotisations_pct": {
+  "valeur": 12.415,
+  "etiquette": "ESTIMÉ",
+  "source": "somme datée 28/11/2026 : cotisations vente 12,3 % (MON-ENTREPRISE.md 27/11/2026 et service-public F37353, VÉRIFIÉ) + formation professionnelle commerçant 0,1 % + taxe CCI 0,015 % (ESTIMÉ, sources secondaires) ; pas de versement libératoire (MON-ENTREPRISE.md, VÉRIFIÉ)"
+ },
+ "tva_pub_pct": {
+  "valeur": 20,
+  "etiquette": "ESTIMÉ",
+  "source": "franchise de TVA : TVA de la pub non récupérable, règle par défaut d'expert-ecom"
+ },
+ "tva_vente_pct": {
+  "valeur": 0,
+  "etiquette": "HYPOTHÈSE",
+  "source": "franchise en base ; TVA du flux d'import non tranchée (expert-ecom statut-fiscal-fr.md §4), d'où --pire-cas-tva"
+ },
+ "emballage": 0,
+ "droits_par_categorie": {
+  "valeur": 5,
+  "etiquette": "HYPOTHÈSE",
+  "source": "3 + 2 EUR VÉRIFIÉ douane.gouv.fr 28/11/2026 ; payés par le vendeur = pire cas, redevable INCONNU"
+ },
+ "roas_plafond": {
+  "valeur": 2.0,
+  "etiquette": "HYPOTHÈSE",
+  "source": "plafond fictif de la boutique fictive"
+ },
+ "cpa_meilleur_cas_ht": {
+  "valeur": 18.67,
+  "etiquette": "ESTIMÉ",
+  "source": "expert-ecom pnl.py, bloc plausible, 28/11/2026"
+ },
+ "conversion_meilleur_cas_pct": {
+  "valeur": 2.5,
+  "etiquette": "ESTIMÉ",
+  "source": "expert-ecom pnl.py, bloc plausible, borne haute de conversion du meilleur cas (CPM 7, CTR 1,5 %, conversion 2,5 %), panier présélectionné sous 60 EUR (ecom-offre couts-par-palier.md §5 bis), 28/11/2026"
+ },
+ "cpa_central_ht": {
+  "valeur": 75.76,
+  "etiquette": "ESTIMÉ",
+  "source": "expert-ecom pnl.py, bloc plausible, cas central (CPM 10, CTR 1,1 %, conversion 1,2 %), 28/11/2026"
+ },
+ "marge_ajout_visee": 2.5,
+ "seuil_livraison": {
+  "montant": {
+   "valeur": 49.0,
+   "etiquette": "HYPOTHÈSE",
+   "source": "seuil fictif : le forfait de 2 pots passe juste dessus"
+  }
+ },
+ "garanties": [],
+ "paliers": [
+  {
+   "nom": "1 pot",
+   "prix": 29.0,
+   "unites": 1,
+   "part": {
+    "valeur": 0.25,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "port_facture": {
+    "valeur": 3.9,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "transport_colis": {
+    "valeur": 4.5,
+    "etiquette": "HYPOTHÈSE",
+    "source": "devis fictif, une unité"
+   },
+   "ordinaire": true,
+   "ordinaire_pourquoi": "règle 1 de la grille : palier 1 toujours ordinaire"
+  },
+  {
+   "nom": "2 pots",
+   "prix": 52.0,
+   "unites": 2,
+   "part": {
+    "valeur": 0.5,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "transport_colis": {
+    "valeur": 5.0,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "ordinaire": true,
+   "ordinaire_pourquoi": "règle 5 : carte du milieu, aucune taille comptée (HYPOTHÈSE)"
+  },
+  {
+   "nom": "4 pots",
+   "prix": 96.0,
+   "unites": 4,
+   "part": {
+    "valeur": 0.25,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "transport_colis": {
+    "valeur": 6.5,
+    "etiquette": "HYPOTHÈSE",
+    "source": "cas fictif du 28/11/2026"
+   },
+   "ordinaire": false,
+   "ordinaire_pourquoi": "règle 5 : plus gros palier, aucune taille comptée"
+  }
+ ]
+}

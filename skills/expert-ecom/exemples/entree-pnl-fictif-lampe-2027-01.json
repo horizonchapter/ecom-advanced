@@ -1,0 +1,38 @@
+{
+  "mois": "2027-01 (prévisionnel, boutique FICTIVE « Lueur », lampe de chevet, plafond de pub 200 EUR lu en TTC)",
+  "commandes": 40,
+  "tva_pub_pct": 20,
+  "a_trancher": [
+    "TVA du flux Chine vers client pour un vendeur en franchise (SIE) : question fictive envoyée le 10/11/2026, sans réponse",
+    "plafond de pub de 200 EUR : HT ou TTC (DECISIONS fictif du 15/11/2026 ne le dit pas) : question au propriétaire",
+    "qui paie le droit de 3 EUR et les frais de 2 EUR par colis (fournisseur ou vendeur)"
+  ],
+  "lignes": {
+    "ventes_brutes": {"valeur": 59.90, "etiquette": "VÉRIFIÉ", "source": "DECISIONS fictif 15/11/2026 : 59,90 EUR remplace 54,90 EUR du 02/11/2026", "par_commande": true},
+    "remises": {"valeur": 0, "etiquette": "VÉRIFIÉ", "source": "aucune remise prévue en janvier (OFFRE fictif §7)", "par_commande": true},
+    "port_facture": {"valeur": 0, "etiquette": "VÉRIFIÉ", "source": "livraison offerte (OFFRE fictif §6)", "par_commande": true},
+    "remboursements": 0,
+    "cotisations_pct": {"valeur": 12.3, "etiquette": "VÉRIFIÉ", "source": "taux 2026 (regles-datees.md) ; à revérifier le 01/01/2027 avant usage en janvier"},
+    "cout_produit": {"valeur": 9.00, "etiquette": "VÉRIFIÉ", "source": "devis fictif du fournisseur, 05/11/2026, TVA incluse", "par_commande": true},
+    "tva_fournisseur": {"valeur": 0, "etiquette": "VÉRIFIÉ", "source": "incluse dans le devis fictif ; lue sur 14 factures fictives", "par_commande": true},
+    "transport": {"valeur": 4.50, "etiquette": "VÉRIFIÉ", "source": "moyenne de 14 envois fictifs d'octobre et novembre 2026", "par_commande": true},
+    "droits_import": {"valeur": 5.00, "etiquette": "HYPOTHÈSE", "source": "montant VÉRIFIÉ douane.gouv.fr 28/11/2026 ; payé par le vendeur = pire cas", "par_commande": true},
+    "frais_paiement": {"valeur": 1.15, "etiquette": "VÉRIFIÉ", "source": "1,5 % + 0,25 EUR, cartes EEE, Shopify Payments plan Basic, shopify.com/fr/pricing lu le 28/11/2026", "par_commande": true},
+    "frais_devise": {"valeur": 0, "etiquette": "VÉRIFIÉ", "source": "fournisseur payé en euros (factures fictives)", "par_commande": true},
+    "emballage": 0,
+    "provision_retours": {"valeur": 3.00, "etiquette": "HYPOTHÈSE", "source": "5 % du prix ; 14 commandes réelles, trop peu pour un taux réel", "par_commande": true},
+    "litiges": {"valeur": 0, "etiquette": "HYPOTHÈSE", "source": "compris dans la provision de 5 %", "par_commande": true},
+    "pub": {"valeur": 166.67, "etiquette": "HYPOTHÈSE", "source": "plafond 200 EUR lu comme sortie de caisse TTC : 200 / 1,2 HT (lecture prudente, à confirmer)"},
+    "contenu": 0,
+    "abonnements": {"valeur": 36, "etiquette": "ESTIMÉ", "source": "facture Shopify fictive d'octobre, montant TTC"}
+  },
+  "plausible": {
+    "cpm": [7.5, 10], "ctr_lien_pct": [1.2, 1.8], "cvr_pct": [1.6, 2.8],
+    "central": {"cpm": 8.5, "ctr_lien_pct": 1.6, "cvr_pct": 2.4, "clic_session_pct": 100},
+    "clic_session_pct": [100, 100],
+    "etiquette": "ESTIMÉ",
+    "source": "chiffres réels fictifs des 6 dernières semaines (1 100 sessions payées, 14 commandes) qui remplacent les plages de economie-unitaire.md §5 ; conversion comptée sur les clics lien (commandes / clics), donc la perte entre clic et session y est déjà : clic_session_pct à 100"
+  },
+  "date_limite": {"jour_j": "2027-02-13", "traitement_max_ouvres": 1, "transport_max_ouvres": 8, "marge_ouvres": 2},
+  "tresorerie": {"disponible": 420, "pub_par_jour": 5.38, "fournisseur_par_jour": 5}
+}

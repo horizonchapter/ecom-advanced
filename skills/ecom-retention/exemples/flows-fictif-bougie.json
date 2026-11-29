@@ -1,0 +1,94 @@
+{
+  "_note": "Entrée de scripts/retention.py flows : EXEMPLE FICTIF (boutique inventée de bougies, consommable). delai_h se compte depuis le déclencheur. [variable] = rempli par l'outil ; <A_REMPLIR ...> = rempli une fois par le propriétaire ; <A_VALIDER ...> = à prouver sur l'échantillon avant activation.",
+  "offre": {
+    "remise_max_pct": 0
+  },
+  "flows": [
+    {
+      "id": "A1",
+      "nom": "Confirmation de commande (contrat sur support durable)",
+      "declencheur": "commande_payee",
+      "base": "transactionnel",
+      "sortie": "envoi_unique",
+      "emails": [
+        {
+          "delai_h": 0,
+          "objet": "Ta commande Brume est confirmée",
+          "objet_b": "Merci, ta bougie arrive",
+          "apercu": "Livraison en 4 à 7 jours ouvrables",
+          "bouton": "Voir ma commande",
+          "liens": [
+            "[lien de statut de commande]"
+          ],
+          "corps": "Merci [prénom du client], ta commande [n° de commande] est confirmée. Ce que tu as pris : [produit, parfum, quantité]. Total payé : [total TTC], livraison comprise. Livraison en 4 à 7 jours ouvrables ; le lien de suivi arrive dès que ton colis part, et un lot peut arriver en plusieurs colis. Vendeur : <A_REMPLIR nom ou EI, adresse, SIRET>, contact@<A_REMPLIR domaine> ; réponds à cet e-mail, <A_REMPLIR prénom> lit tout. Changer d'avis : tu as 30 jours après réception (du dernier colis). Tu peux ouvrir et sentir la bougie ; si elle a été allumée, le remboursement peut baisser de la perte de valeur. Retour à ta charge, à <A_REMPLIR adresse de retour>. Pour te rétracter : <A_REMPLIR lien de la fonction de rétractation du site>, le formulaire ci-dessous ou un simple e-mail. Le prix et la livraison initiale te sont remboursés au plus tard 14 jours après ta demande, une fois le produit reçu ou sa preuve d'envoi. Garanties légales : garantie de conformité de 2 ans et garantie des vices cachés ; <A_REMPLIR encadré légal recopié depuis la source officielle>. Litige : médiateur de la consommation <A_REMPLIR nom et site>, gratuit pour toi. Formulaire de rétractation : <A_REMPLIR texte de l'annexe à l'article R221-1, recopié depuis Légifrance>."
+        }
+      ]
+    },
+    {
+      "id": "A1b",
+      "nom": "Expédition avec suivi",
+      "declencheur": "expedition",
+      "base": "transactionnel",
+      "sortie": "envoi_unique",
+      "_repli": "aucun : l'e-mail part quand le suivi est saisi, jamais à délai fixe après le paiement",
+      "emails": [
+        {
+          "delai_h": 0,
+          "objet": "Ta bougie est partie",
+          "objet_b": "Ton colis a quitté l'entrepôt",
+          "apercu": "Voici ton lien de suivi",
+          "bouton": "Suivre mon colis",
+          "liens": [
+            "[lien de suivi]"
+          ],
+          "corps": "Ta commande [n° de commande] est partie. Suivi : [lien de suivi], chez [transporteur]. Elle arrive au plus tard le [date de commande + 7 jours ouvrables]. Si ta commande part en plusieurs colis, tu reçois un e-mail par colis, avec son numéro. Une question ? Réponds à cet e-mail, <A_REMPLIR prénom> te répond sous 24 h ouvrées."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "nom": "Paiement abandonné",
+      "declencheur": "paiement_abandonne",
+      "base": "consentement",
+      "sortie": "achat",
+      "emails": [
+        {
+          "delai_h": 1,
+          "objet": "Ta bougie t'attend",
+          "objet_b": "Il manque juste le paiement",
+          "apercu": "La question parfum, on t'explique",
+          "bouton": "Finir ma commande",
+          "corps": "Salut, ta commande t'attend : [photo du produit choisi]. La question qu'on nous pose le plus : est-ce que le parfum n'est pas trop fort ? Voici ce qu'on sait : notes de cèdre et de cuir doux, intensité moyenne d'après <A_VALIDER avis des 5 premiers testeurs>. Contenance et durée de combustion : <A_REMPLIR valeurs de la fiche fournisseur, puis mesure sur l'échantillon>. Une autre question ? Réponds à cet e-mail, une vraie personne te répond. Ton panier est gardé tel quel."
+        },
+        {
+          "delai_h": 25,
+          "objet": "Ça arrive quand, et si ça ne te plaît pas ?",
+          "objet_b": "Délai, retours : on te dit tout",
+          "apercu": "4 à 7 jours ouvrables, 30 jours pour changer d'avis",
+          "bouton": "Finir ma commande",
+          "corps": "Deux réponses avant que tu te décides. Le délai : 4 à 7 jours ouvrables, et le lien de suivi arrive dès que le colis part. Si ça ne te plaît pas : tu as 30 jours après réception pour changer d'avis ; déclare-le par le bouton de rétractation du site, puis renvoie l'article à notre adresse de retour, frais à ta charge. Une question ? Réponds ici, <A_REMPLIR prénom> lit tout."
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "nom": "Demande d'avis",
+      "declencheur": "livraison",
+      "base": "client_existant",
+      "sortie": "avis_laisse",
+      "filtre_case_cochee": true,
+      "_filtre": "acheteurs qui ont coché la case marketing ; les autres entrent quand pixel_coupe et mentions_opposition seront vrais (legal-email-sms §1, §3 c)",
+      "_repli": "statut livré absent : déclencheur expedition, delai_h = pire délai affiché + 72",
+      "emails": [
+        {
+          "delai_h": 96,
+          "objet": "Alors, cette bougie ?",
+          "objet_b": "Ton avis sur ta bougie ?",
+          "apercu": "En bien ou en mal, on publie tout",
+          "bouton": "Laisser mon avis",
+          "corps": "Salut, ta bougie est arrivée il y a quelques jours. Tu as eu le temps de l'allumer ? On demande la même chose à tous nos clients : ton avis honnête, en bien ou en mal. Les avis sont publiés tels quels : <A_REMPLIR comment l'appli d'avis les contrôle, et la mention obligatoire à côté des avis (L. 111-7-2 du Code de la consommation)>. Ça prend une minute, il n'y a rien à gagner. Merci, <A_REMPLIR prénom>"
+        }
+      ]
+    }
+  ]
+}

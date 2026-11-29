@@ -1,0 +1,62 @@
+# Afficher les lots : cartes, présélection, variantes, étiquettes
+
+Version 0.16.0, 2026-11-28 (historique : `CHANGELOG.md`). La CONSTRUCTION de l'offre (paliers, coûts du colis commun, marge par palier, CPA maximal, ROAS d'équilibre, rejet d'un palier, bonus, garantie, seuil de livraison, après paiement) est passée dans **ecom-offre**, qui l'écrit dans `strategie/OFFRE.md`. Ce fichier dit seulement comment la page l'AFFICHE. Les prix réels viennent d'OFFRE.md, jamais de ce fichier ni de la page. Exemples relevés le 27-28/11/2026 (période Black Friday : remises plus fréquentes qu'en semaine normale).
+
+## 1. Ce que la page lit dans OFFRE.md (et ce qu'elle fait s'il manque)
+- §1 prix d'entrée · §2 paliers et contenu · §3 marge par palier et présélection par source de trafic (avec le calcul) · §4 bonus existants · §5 garantie et retours · §6 livraison et seuil · §7 raison d'acheter maintenant et dates · §8 offre après paiement. La page cite les numéros de section et la date d'OFFRE.md dans son rendu.
+- **OFFRE.md absent, ou sans §3 calculé** : la page ne fixe aucun prix ni aucun lot elle-même ; elle s'écrit en mode PRÉPARATION, cartes en `[À COMPLÉTER : OFFRE.md §2-3, ecom-offre]`, et le rendu dit en tête « offre à construire avec ecom-offre ». Grille : blocage 8.
+- **Un palier rejeté ou maintenu** se décide dans OFFRE.md seulement (arbitrage du 2026-11-28 : la règle de rejet au ROAS cible ne vit plus ici ; OFFRE.md fait foi). La page n'affiche jamais un palier qu'OFFRE.md marque rejeté, et signale au propriétaire un palier affiché dans Shopify qui n'est pas dans OFFRE.md.
+- **Écart entre OFFRE.md et la boutique** (prix d'une variante, remise automatique, seuil de livraison) : OFFRE.md gagne, l'écart va en tête du rendu, la correction dans Shopify est un geste du propriétaire ou de l'agent boutique.
+
+## 2. Règles d'affichage de l'expert
+1. 2 ou 3 cartes. Chaque carte : nom, prix total, prix par article, économie réelle écrite en phrase (« tu économises 10 € »), à qui elle sert (« pour toi », « pour toi + 1 », « toute la bande ») : on différencie les cartes par la valeur et le public, pas seulement par le prix. Mise en forme au premier écran : total en gros ; prix par article, économie et saut en phrase plus petite dessous, hors du compte des 4 prix à payer (`premier-ecran.md`, « Mots et tailles »).
+2. Chaque offre a son public : le lot de groupe ou de cadeau est un angle à part, avec sa pub à part ; le lien de cette pub présélectionne ce lot (`mise-en-oeuvre-shopify.md` §4). La présélection par source de trafic vient d'OFFRE.md §3.
+3. **Présélection** (règle commune, mêmes mots dans ecom-offre et ecom-page-produit) : présélection = la carte à la plus forte marge en euros par commande parmi les lots qu'un acheteur ordinaire peut vouloir (souvent celui du milieu ; jamais choisie au ROAS d'équilibre le plus bas), écrite avec le calcul, puis le test A/B n°3 tranche ; une décision écrite du propriétaire l'emporte (appliquée, écart de marge noté). Ici : la page recopie la ligne de calcul d'OFFRE.md §3 dans son rendu, sans refaire le calcul ; « ordinaire » = taille d'achat comptée dans l'étude (section 13) ou scène de la pub qui amène le visiteur ; sans l'une ni l'autre, le lot du milieu en HYPOTHÈSE, et le test A/B n°3 devient prioritaire. Pourquoi jamais au ROAS d'équilibre le plus bas : ce ROAS est en général celui du plus petit lot, la règle présélectionnerait l'unité, à l'inverse du but (panier et marge par commande).
+4. Étiquettes. De choix du vendeur (permises) : « Recommandé », « Idéal à deux », « Idéal pour offrir ». De fait : « Meilleur prix par unité ». De preuve : « Le plus choisi », seulement quand les ventes le prouvent. Jamais « Le plus vendu », « N°1 » ou « Populaire » sur une boutique qui n'a pas vendu.
+5. Le saut de prix s'écrit au centime dans la carte (« +9,90 € pour la 2e »), jamais dans la ligne de prix principale : le petit saut face au gain fait basculer (ESTIMÉ, annoncé par un coach e-commerce, vidéo du 24/10/2026).
+6. La ligne de prix sous le titre montre le prix d'entrée (« dès 19,90 € ») ou écrit la quantité d'abord (« 2 pour 34,80 € ») : le visiteur qui en veut un ne doit pas croire que le total du lot est le prix d'une pièce (13 visiteurs simulés sur 15, test du 28/11/2026, ESTIMÉ).
+7. Pas deux montants presque égaux côte à côte (au test du 28/11/2026, une économie affichée à un centime près du prix du lot voisin a été lue comme un prix) ; préférer « 15 € l'unité » ou « tu économises 40 € » à « -39,97 € vs unité ».
+8. Le prix unitaire du plus gros lot doit vraiment baisser à l'écran ; sinon, le signaler à ecom-offre (défaut vu chez Doofus, presque rien gagné entre 2 et 4, VÉRIFIÉ 28/11/2026).
+9. Deux mécaniques au plus affichées en même temps (lots + palier de livraison), sinon le client calcule (HYPOTHÈSE, à tester) ; OFFRE.md compte les mécaniques.
+10. **Prix barré** : règle unique de `legal-fr.md` (boutique neuve : aucun prix barré avant 30 jours de prix pratiqué ; sur un lot, « X € de moins qu'à l'unité »). Constat du test de visiteurs simulés du 28/11/2026 : 6 visiteurs simulés sur 15 ont lu le prix unitaire multiplié et barré comme une promo gonflée (ESTIMÉ) ; une économie en phrase évite le calcul.
+11. Remise appliquée seule dans le panier, et le dire (« remise appliquée automatiquement »).
+12. Choix de la variante ET de la taille pour CHAQUE unité du lot, en vignettes (§3 ; vu sur des fiches de chaussettes et de sabots à fort trafic, captures lues le 28/11/2026) ; pré-remplissage permis seulement avec des variantes toutes différentes, visible et modifiable avant le bouton (jamais caché, jamais deux fois la même par défaut) ; une ligne dit si le client peut prendre deux fois la même.
+13. Une seule offre poussée, la même partout : la barre collante et le bouton du bloc final reprennent le lot sélectionné, ou disent clairement qu'ils en changent.
+14. Une seule unité commerciale nommée partout (« la bouteille », pas tantôt « la gourde ») ; la variante a son propre mot, distinct, le même partout (« visage »).
+15. Public de la carte : quand le SKILL.md §2 ter s'applique (cadeau, payeur qui n'est pas l'utilisateur), les noms de carte parlent aussi à celui qui offre (« 1 pièce », « à deux », « la bande ») ; « pour toi » seul écarte le parent.
+16. Un bonus n'est affiché que s'il existe dans OFFRE.md §4 (objet défini, en stock) ; jamais « valeur de X € » inventée, jamais « cadeau mystère ».
+
+## 2 bis. Ordre des cartes : variante de test, pas une règle
+Trois ordres se voient sur les pages lues le 28/11/2026 : lots croissants (1, 2, 3), plus gros lot en premier, ou saut 1, 2, 4 nommé « famille » (ESTIMÉ, annoncé dans une vidéo d'applis). La présélection reste celle d'OFFRE.md §3 (plus forte marge par commande) ; l'ordre inversé et le palier de 4 sont des variantes à proposer à ecom-offre et à tester au volume de `diagnostic.md` §5, jamais un changement de présélection décidé par la page. L'auteur de la vidéo présélectionne le lot le plus vendu : notre règle reste la marge, l'autre est noté comme variante.
+
+## 3. Variantes visuelles
+Quand les variantes se distinguent à l'œil (motif, visage, couleur) : vignette photo cliquable par variante, nom qui décrit ce qu'on voit (« Le Moustachu »), sans code interne ; sur téléphone, le nom de la vignette active écrit au-dessus de la rangée (13 px au moins) suffit, les noms complets vont dans l'image de galerie des variantes ; le choix change l'image principale ; dans un lot, une vignette par article et l'aperçu des articles choisis ensemble avant le bouton ; une image de galerie montre toutes les variantes côte à côte. Liste déroulante de noms seuls : interdite (15 visiteurs simulés sur 15 l'ont citée comme bloquante, test du 28/11/2026, ESTIMÉ). Plus d'une rangée de vignettes : tester une page de collection (`pages-dediees.md` §2). Les vignettes suivent la règle des visuels (`shot-list.md` §2).
+
+## 4. Bibliothèque des mécaniques vues, et leur affichage honnête (VÉRIFIÉ 27-28/11/2026 sur les boutiques citées)
+Le choix d'une mécanique se fait dans OFFRE.md (ecom-offre) ; ici, seulement comment l'afficher sans tromper.
+- Cartes 1 / 2 / 4 empilées avec prix par article et économie (Leonie & Co, Snov, Blockhead, Doofus) : comparer au vrai prix unitaire x n, jamais à un prix jamais pratiqué.
+- Saut de prix écrit en clair : exact au centime.
+- Lot présenté comme cadeau (« un pour toi, deux à offrir » : Brick, Maison Corval) : date réelle affichée, très fort en novembre-décembre.
+- La Nième offerte (3 + 1 : Snov, Arcticore, Sohuma) : date de fin vraie, pas de valeur barrée gonflée.
+- Remise progressive par article (LastObject) : barème affiché, simple.
+- Un complément sur la fiche (Ridge, Typology, Maison Corval) : un seul, jamais coché d'avance s'il est payant.
+- Cadeaux offerts en vignettes (Maison Corval, Blume) : « offert », sans valeur inventée.
+- Paliers dans le panier (livraison offerte, puis cadeau ajouté seul à 0 € : Ridge, Typology, Kiikio) : seuils réels, un seul seuil.
+- Récapitulatif du pack composé (Snov) : total exact.
+- Offre après l'ajout avec « Non merci » aussi visible (Leonie & Co) : prix réel.
+- Personnalisation payante en option (Loop) : non cochée.
+- Options de panier à presque 100 % de marge (protection du colis, traitement prioritaire, emballage cadeau), qu'une formation laisse cocher d'avance selon la stratégie (ESTIMÉ) : jamais cochées, prix visible, un vrai service derrière (`legal-fr.md`, ligne « Option payante cochée d'avance ») ; une seule à la fois dans le tiroir, mesurée comme toute vente additionnelle. Leur prix : ecom-offre.
+
+## 5. Cadeau et groupe (déclencheurs à vérifier dans l'étude, HYPOTHÈSE tant qu'ils ne sont pas comptés)
+- Cadeau : montrer le déballage ET l'usage (`types-produits.md` §2, situation cadeau) ; date limite de commande calculée sur le délai maximal (calcul : ecom-offre, `references/calendrier-offres.md` §2) ; taille traduite pour celui qui offre ; échange après l'occasion et ticket cadeau sans prix seulement si OFFRE.md §5 le prévoit.
+- Groupe : une personne commande pour tous. Les cartes suivent les tailles de lot d'OFFRE.md (alignées sur les tailles de groupe de l'étude) ; afficher le total et le prix par personne pour la taille la plus fréquente ; chacun choisit sa variante ; qui reçoit le colis ; un seul colis ou risque de colis séparés dit dans le panier. Jamais un lot qui laisse un membre du groupe dehors : sans carte de la bonne taille, une ligne sous les cartes dit comment commander au-delà du plus gros lot (« vous êtes 8 ? 2 lots de 4 : X € », montant tiré d'OFFRE.md) avec le prix par personne.
+- Contre-exemple chiffré d'une boutique d'exemple qui ne convertit pas : un cas réel non publié ici.
+
+## 6. Événement daté (Black Friday, Noël, soldes) : la page suit le calendrier d'OFFRE.md
+L'offre, sa remise et ses dates se décident dans OFFRE.md §7 (ecom-offre, `references/calendrier-offres.md`) ; la page ne fait que les afficher, sans rien ajouter.
+- **Une seule date de fin, la vraie, partout** (barre d'annonce, carte, panier, e-mail, pub) ; le jour dit, la page revient au prix normal : contrôle daté dans le rendu, avec qui le fait (propriétaire ou agent boutique). Une offre prolongée se dit « prolongée jusqu'au JJ/MM », jamais par une minuterie qui repart.
+- **Prix de référence** : « -X % », « jusqu'à -X % », « prix en hausse demain », « valeur X € » seulement avec le prix de référence ou le fait prouvé (`legal-fr.md`, prix barré) ; boutique de moins de 30 jours de prix pratiqué : l'économie s'écrit sur le lot ou le cadeau, jamais en prix barré.
+- **Produit cher** : la remise peut s'écrire en euros plutôt qu'en pourcentage quand le montant parle plus (ESTIMÉ, annoncé par un guide d'agence Q4 de 2024, données surtout nord-américaines) ; un seul des deux formats sur une carte.
+- **Date limite d'envoi pour Noël** : calculée sur le délai MAXIMAL (`confiance-et-paiement.md` §8) ; passée, la page le dit et propose la carte cadeau si OFFRE.md la prévoit.
+- **Pas de page neuve ni de test de page pendant l'événement** : le même guide conseille de ne pas tester une offre nouvelle pendant le Black Friday (ESTIMÉ) ; on l'étend à la page (HYPOTHÈSE de méthode) : la fiche qui a passé la grille avant l'événement sert, une refonte attend la fin.
+- Jamais : « édition limitée », « dernière chance », « stock limité » ou bouton « vérifier s'il en reste » sans vraie limite (`expert-ecom/references/pratiques-refusees.md` §2).

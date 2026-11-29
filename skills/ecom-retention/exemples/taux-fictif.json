@@ -1,0 +1,17 @@
+{
+  "_note": "Cas fictif (boutique au 2e mois), entrée de scripts/retention.py taux. Chiffres inventés pour l'exemple, aucune donnée réelle. cohorte_* = transactions par carte du mois de la cohorte et contestations reçues à ce jour sur ces transactions.",
+  "envois": 1200,
+  "plaintes": 1,
+  "desinscriptions": 5,
+  "rebonds_durs": 9,
+  "litiges_mois": 1,
+  "transactions_carte_mois": 140,
+  "cohorte_transactions_carte": 140,
+  "cohorte_contestations": 1,
+  "retours_mois": 6,
+  "commandes_livrees_mois": 160,
+  "provision_retours_pct": 5,
+  "cm2_moyen": 18.56,
+  "remises_retention_par_client": 0.4,
+  "couts_outils_sms_par_client": 0
+}

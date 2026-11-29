@@ -1,0 +1,26 @@
+{
+  "objet": "Cas FICTIF : chaise de camping ultralégère à pieds larges, économie par palier (entrée de pnl.py --unite et de scripts/porte2.py, 2026-11-28, révisée en 0.1.3). Aucun chiffre ne décrit un vrai produit.",
+  "mode": "organique",
+  "paliers": [
+    {"nom": "Solo", "prix": 89.00, "unites": 1},
+    {"nom": "Duo", "prix": 139.00, "unites": 2,
+     "plausible": {"cpm": [7, 15], "ctr_lien_pct": [0.8, 1.5], "cvr_pct": [0.3, 1.5], "central": {"cpm": 10, "ctr_lien_pct": 1.1, "cvr_pct": 0.8}}}
+  ],
+  "source_prix": "HYPOTHÈSE (cas fictif) : paliers proches de la médiane des 4 annonceurs de la porte 1 (88,50 EUR le Solo), colis de 150 EUR ou moins à chaque palier",
+  "roas_plafond": 2.0,
+  "source_plafond": "HYPOTHÈSE (cas fictif) : plafond de 2,0 écrit par un propriétaire fictif, utilisé seulement pour la ligne « si pub payante plus tard »",
+  "organique": {"heures_semaine": 8, "taux_horaire_vise": 10},
+  "achat_unite": {"valeur": 14.00, "etiquette": "ESTIMÉ", "source": "devis écrit fictif de l'agent, 2026-11-28"},
+  "transport_colis": {"valeur": 9.00, "etiquette": "ESTIMÉ", "source": "devis écrit fictif, ligne standard, colis de 1 ou 2 chaises (1,1 kg et 2,2 kg emballées)"},
+  "droits_colis": {"valeur": 5.00, "etiquette": "HYPOTHÈSE", "source": "3 + 2 EUR par catégorie et par colis de 150 EUR ou moins, VÉRIFIÉ douane.gouv.fr 28/11/2026 ; une catégorie ; payés par le vendeur = pire cas"},
+  "paiement_fixe": {"valeur": 0.27, "etiquette": "ESTIMÉ", "source": "pondération de la base avant données (economie-unitaire.md §1 point 7) : 80 % carte à 0,25 EUR + 20 % PayPal à 0,35 EUR"},
+  "paiement_pct": {"valeur": 2.18, "etiquette": "ESTIMÉ", "source": "même pondération : 80 % carte à 1,5 % + 20 % PayPal à 4,9 % (pire cas, 2 % de frais de transaction compris)"},
+  "emballage": 0,
+  "provision_pct": {"valeur": 5, "etiquette": "HYPOTHÈSE", "source": "provision retours et litiges avant données"},
+  "cotisations_pct": {"valeur": 12.3, "etiquette": "VÉRIFIÉ", "source": "taux micro vente de marchandises, registre expert-ecom 28/11/2026"},
+  "tva_pub_pct": {"valeur": 20, "etiquette": "ESTIMÉ", "source": "franchise : TVA de pub non récupérable"},
+  "plausible": {
+    "cpm": [7, 15], "ctr_lien_pct": [0.8, 1.5], "cvr_pct": [0.5, 2.5],
+    "central": {"cpm": 10, "ctr_lien_pct": 1.1, "cvr_pct": 1.2}
+  }
+}

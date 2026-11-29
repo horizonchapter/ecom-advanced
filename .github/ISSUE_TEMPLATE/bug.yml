@@ -1,0 +1,21 @@
+name: Bug
+description: A skill or script gives a wrong or unsafe result
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or script
+      placeholder: "ecom-offre, scripts/offre.py"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The request, what the agent did, what you expected. Remove any private data.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Claude Code or claude.ai, version, system"

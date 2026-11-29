@@ -1,0 +1,8 @@
+Handle,Title,Vendor,Status,Option1 Name,Option1 Value,Variant Price,Variant Compare At Price,Variant Barcode,Image Src,Google Shopping / Google Product Category,Google Shopping / Custom Product,Google Shopping / Age Group,Google Shopping / Gender
+bougie-cedre,Bougie Cèdre · Maison,Brume,active,Lot,Solo,34.00,,,https://exemple.invalid/cedre-1.jpg,,,,
+bougie-cedre,,,,,Duo,59.00,68.00,,,,,,
+bougie-cedre,,,,,Bande de 4,99.00,136.00,,,,,,
+bougie-cedre,,,,,,,,,https://exemple.invalid/cedre-2.jpg,,,,
+bougie-noel,Bougie de Noël épicée · Fêtes - livraison offerte,Brume,active,Lot,Solo,34.00,,6971234567890,https://exemple.invalid/noel-1.jpg,3550,,,
+bougie-figue,Bougie parfumée figue cire de soja 180 g - Brume,Brume,active,Lot,Solo,34.00,,,https://exemple.invalid/figue-1.jpg,Maison et jardin > Décoration > Bougies,TRUE,,
+bougie-brouillon,Bougie Vanille · Test,Brume,draft,Lot,Solo,34.00,,,https://exemple.invalid/vanille-1.jpg,,,,

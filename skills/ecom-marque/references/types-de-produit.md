@@ -1,0 +1,36 @@
+Version 0.5.0, 2026-11-28. À charger quand la règle de marque du jour risque de ne pas valoir pour le produit (type différent de celui qu'on a en tête), pour « pourquoi cette marque ne convertit pas », et avant de juger un nom, un logo ou un emballage. Boutiques citées : GENRE à étudier, jamais copier (anti-copie). Statut : « lue » = page ouverte par les recherches C et K le 2026-11-28 ou capturée dans un récap ; « non ouverte » = HYPOTHÈSE de connaissance, à ouvrir avant usage. Diagnostic commun et variantes de tout le pack : `expert-ecom/references/regard-critique-types.md`.
+
+# La marque selon le type de produit
+
+## 1. Ce qui change, ce qui ne change pas
+Ne change jamais : un nom vérifié avant d'être aimé, un wordmark lisible à 32 px, rien de faux, cohérence nom-image-ton sur tous les écrans, une dépense de marque qui attend son palier. Change : le poids du nom, de l'identité visuelle, de l'emballage et du dépôt, selon ce qui fait revenir ou acheter le client.
+
+| Type | Le nom doit... | Identité qui pèse le plus | Emballage et pack | Dépôt : priorité | À étudier (genre) |
+|---|---|---|---|---|---|
+| Beauté et soin | être inventé, sans mot de santé ni promesse (une marque qui « soigne » attire des preuves qu'on n'a pas) | confiance : ingrédients lisibles, vraies peaux, ton calme | flacon et notice : conformité cosmétique avant l'image (personne responsable UE, rapport de sécurité, notification) ; la marque ne couvre jamais l'absence de responsable | haute dès le palier 1 (rachat = valeur dans le nom) | Typology, Horace, Glossier (non ouvertes) |
+| Maison | survivre à d'autres pièces et matières, sans mot de matière ni de pièce | cohérence des couleurs et photos en situation | l'objet volumineux coûte au renvoi : pas de dépense de boîte « signature » avant mesure | moyenne, au palier 2 | Bonsoirs (lue), Caravane, Brooklinen (non ouvertes) |
+| Animaux | rassurer le propriétaire (nom court, doux, jamais un nom d'animal ou de race qui limite) | preuve par l'animal qui utilise le produit | emballage utile : dose, âge, taille ; jamais de promesse de santé | moyenne ; haute si consommable | Sundays for Dogs (lue, récap), Japhy, Wild One (non ouvertes) |
+| Mode et accessoires | porter un univers déclinable (couleurs, collections) ; une ville ou un lieu ajoutés sont un choix de marque courant (ESTIMÉ, K §2.6) | photos portées, guide de tailles, cohérence entre collections | étiquette de composition et d'entretien, pochette ; retours = coût réel | haute : les clones copient vite | Skims (lue récap : marque à identité forte, stade que ne tient pas une boutique qui démarre), Sézane, Asphalte (non ouvertes) |
+| Gadget tech | être lisible à l'oreille (la vidéo est le canal) et nommer un mécanisme sans le décrire | la démonstration prime sur le logo ; ton direct | boîte avec contenu et mode d'emploi visuel ; garantie annoncée (tenable) | haute si le mécanisme est copié ; sinon palier 2 | Ekster (lue, mais prix « soldés » et pourcentages d'enquête à ne pas imiter), Ridge, Pit Viper (non ouvertes) |
+| Produit cher (plus de 100 €) | inspirer le sérieux : nom prononçable par un conseiller, domaine propre, aucune faute | CONFIANCE avant tout : adresse, téléphone, mentions légales, avis longs, garantie en clair | emballage soigné justifié par la valeur ; la marque se juge à la facture et au SAV | haute avant la première pub payée (une marque connue ne se rattrape pas) | Lovevery (lue : kits par âge, promesse testée, preuve de familles) ; pas d'autre exemple lu ici : INCONNU, à chercher |
+| Consommable qu'on rachète | tenir une gamme (recharges, tailles) et se retaper sans effort | la constance : même packaging, même sensation à chaque envoi | l'emballage entre dans le calcul du réachat (règle SKILL §3) | haute : le rachat construit la valeur du nom | Waterdrop (collection, K §3.2), Sundays for Dogs |
+| Cadeau saisonnier | se dire sans effort au moment d'offrir ; n'avoir besoin ni d'histoire ni d'avance | l'effet à l'ouverture : carte, emballage, date limite lisible | emballage cadeau et bon imprimable ; coût compté contre la marge de saison | basse tant que la saison n'a pas fait ses preuves (HYPOTHÈSE) | Cabaïa (lue : idées cadeaux par budget, coffrets, carte cadeau) |
+
+Couleurs et polices courantes par niche : `logo-couleurs.md` §5 (convention du marché, ESTIMÉ ; un écart voulu se justifie par la DA, jamais par l'ignorance).
+
+**Produit à régime propre** (régime et documents : `expert-ecom/references/reglementation-par-type.md`). Ce que ça change pour la marque : cosmétique, le nom et l'adresse de la personne responsable figurent sur l'étiquette, et la boutique qui vend sous sa marque est « fabricant » sauf mandat écrit du laboratoire ; électrique, nom et adresse du fabricant sur la plaque et la notice, la marque ne s'y substitue pas sans en prendre les obligations ; objet d'ambiance en monoproduit, une copie à moitié prix existe presque toujours : la marque et la direction artistique portent la valeur, à fixer avant le prix (puis design-horizon (skill optionnel, si installé : https://github.com/horizonchapter/design-horizon) pour la boutique).
+
+## 2. Regard d'ancien : pourquoi une marque ne convertit pas
+Une marque ne fait pas vendre un produit sans demande ni économie ; elle retire un doute. On cherche DANS CET ORDRE (une cause, un chiffre qui la prouve) :
+1. **Le produit ou l'offre** : CPA maximal sous le CPA plausible, aucune demande prouvée, délai plus long que l'usage. Aucun nom ne corrige ça : dire « la marque n'est pas le problème » avant de dépenser.
+2. **La confiance au premier écran** : nom inconnu + paiement, descripteur ou expéditeur incohérents + mentions absentes = abandon au paiement. Test des 6 écrans, relevé bancaire compris.
+3. **La distinctivité** : nom qui évoque une marque connue, descriptif ou proche d'un concurrent de la niche = clic confondu, risque de retrait, pub refusée.
+4. **La preuve** : avis, photos réelles, adresse, contact joignable ; une identité soignée sans preuve fait « fait pour vendre ».
+5. **La cohérence entre canaux** : promesse de la pub ≠ nom, ton ou prix de la page.
+Une marque qui ne convertit pas avec 1 à 5 faits reste « non validée » ; ce skill ne la rassure pas, il liste ce qui bloque.
+
+## 3. Contre-exemple daté : une boutique réelle qui n'a pas converti (détail dans `exemples/`), jamais un modèle
+Ce qui ne marche pas : nom proche d'une marque tierce connue dans la même classe, évocation voulue ; orthographe incertaine à l'oreille ; offre non viable en pub froide ; variantes nommées d'après des parcs nationaux sans lecture du texte ; premier écran presque identique à celui d'un concurrent ; produit d'humour sans rachat. Un contrôle de marque honnête aurait dit « rien n'est conclu, ne dépense pas » : c'est le bon réflexe, pas le contenu.
+
+## 4. Nom et gamme : règle K (ESTIMÉ, avis d'auteur d'une vidéo de formation, K §2.6)
+Un nom qui couvre une niche entière (plutôt qu'un produit) survit au 2e et 3e produit ; les catégories se font en sous-niches. Le test du SKILL §3 reste : lettres, syllabes, oreille, conflits. Marque à forte identité : page plus libre (Pammys, Momkind : phrase de sensation, corps variés, histoire des fondateurs en vidéo), possible seulement quand la marque existe, jamais au lancement.

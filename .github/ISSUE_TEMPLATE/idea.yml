@@ -1,0 +1,11 @@
+name: Idea
+description: A rule, a market, a niche or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would it change for a store owner? Cite a public source if it is a rule.
+    validations:
+      required: true
