@@ -15,7 +15,7 @@ Lu par tout skill qui écrit un texte public de la boutique. Rédigé le 2026-11
 ## 3. Mots creux (à couper)
 - Vendeur : révolutionnaire, incroyable, qualité premium, innovant, unique sans preuve, le meilleur.
 - Jargon et anglicismes que le client ne dit pas.
-- Tics d'IA : triplets d'adjectifs, tirets longs en série, « découvrez notre », « plongez dans ». Passer un contrôle anti-style-IA (skill optionnel filtre-ia, si installé : https://github.com/horizonchapter/filtre-ia) sur tout texte public.
+- Tics d'IA : triplets d'adjectifs, tirets longs en série, « découvrez notre », « plongez dans ». Passer un contrôle anti-style-IA (skill optionnel filtre-ia, si installé) sur tout texte public.
 
 ## 4. Mots juridiquement risqués (à n'écrire qu'avec la preuve)
 | Mot | Risque | Règle |

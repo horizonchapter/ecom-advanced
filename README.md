@@ -61,15 +61,15 @@ A step opens only when the gate of the previous one is passed (thresholds in `sk
 
 ## ✦ The numbers, and what they are
 
-Every figure carries the nature the pack itself uses: `VÉRIFIÉ` (verified, with source and date), `ESTIMÉ` (calculated or reported by a third party), `HYPOTHÈSE`, `INCONNU`. All the figures below come from tests run on simulated cases by AI agents, never from sales. Details and method: [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Every figure carries the nature the pack itself uses: `VÉRIFIÉ` (verified, with source and date), `ESTIMÉ` (calculated or reported by a third party), `HYPOTHÈSE`, `INCONNU`. All the figures below come from tests run on simulated cases by AI agents, never from sales: `MEASURED` means counted on those test cases, `judged` means graded by an AI judge agent. Details and method: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 | Figure | Value | Nature |
 |---|---|---|
-| Same request, with vs without the pack (blind judge) | 7.5 to 8.5 out of 10 against 4 to 6 | MEASURED on a test case, one AI judge agent |
-| Final grade per skill (veteran judge agent) | 7.5 to 8.5 out of 10 (none at 10) | judged, not sold |
-| Trigger by description | 30 of 30 new e-commerce requests, 0 of 10 false triggers | MEASURED on written test phrases |
+| Same request, with vs without the pack (blind judge) | 7.5 to 8.5 out of 10 against 4 to 6 | MEASURED once, on one test case taken from a real store of the original project, one AI judge agent |
+| Final grade per skill (veteran judge agent) | 7.5 to 8.5 out of 10 (none at 10) | judged, not sold; some final grades are the judge's projection after the last fixes |
+| Trigger by description | 30 of 30 new e-commerce requests, 0 of 10 false triggers | MEASURED on written test phrases (first set, 28/11/2026) |
 | Anti-copy check | 0 run of 8 identical words, 50 source texts, 155,421 words | VÉRIFIÉ by script, 28/11/2026 |
-| Shortening of the 9 `SKILL.md` (29/11/2026) | 240,466 to 147,875 characters (-38 %), 0 sentence lost | MEASURED |
+| Shortening of the 9 `SKILL.md` (29/11/2026) | 240,466 to 147,874 characters (-38 %), 0 sentence lost; about 153,900 in this repository, where links to optional skills were added | MEASURED |
 | Same shortening in tokens | about 75,100 to 46,200 | ESTIMÉ (3.2 characters per token, no tokenizer) |
 | Trap cases of the shortening review | 27 cases, 13 regressions found and corrected | MEASURED |
 | Replay of 11 cases after the fixes | 47 of 55 criteria met | MEASURED on simulated players |
@@ -136,7 +136,7 @@ Neuf skills Claude pour faire tourner une boutique e-commerce de A à Z, pour n'
 
 ## ✦ See also
 
-[clearmind](https://github.com/horizonchapter/clearmind) · [decision-business](https://github.com/horizonchapter/decision-business) · [design-horizon](https://github.com/horizonchapter/design-horizon) · [publication-sure](https://github.com/horizonchapter/publication-sure) · [filtre-ia](https://github.com/horizonchapter/filtre-ia)
+[clearmind](https://github.com/horizonchapter/clearmind) · [decision-business](https://github.com/horizonchapter/decision-business) · [design-horizon](https://github.com/horizonchapter/design-horizon) · [publication-sure](https://github.com/horizonchapter/publication-sure) · filtre-ia
 
 ## ✦ License
 

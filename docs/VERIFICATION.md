@@ -36,12 +36,12 @@ No skill reaches 10, for one common reason: no real sale validates the threshold
 
 | Figure | Value | Nature |
 |---|---|---|
-| Same request, with vs without the pack | 7.5 to 8.5 out of 10 against 4 to 6 | MEASURED, one test case, one judge agent |
-| Triggering by description | 30 of 30 new e-commerce requests, 0 of 10 false triggers | MEASURED on written test phrases |
+| Same request, with vs without the pack | 7.5 to 8.5 out of 10 against 4 to 6 | MEASURED once, on one test case taken from a real store of the original project, one judge agent |
+| Triggering by description | 30 of 30 new e-commerce requests, 0 of 10 false triggers | MEASURED on written test phrases (first set, 28/11/2026) |
 | Anti-copy | 0 run of 8 or more identical words; 50 source texts, 155,421 words | VÉRIFIÉ by script, 28/11/2026 |
 | Coherence check | 0 defect | VÉRIFIÉ by script |
 | Final review of the pack (28/11/2026) | GO: 0 blocking, 0 important, 3 minor (all handled) | judged by an AI reviewer |
-| `SKILL.md` size, 9 skills together | 240,466 to 147,875 characters (-38 %) | MEASURED (29/11/2026) |
+| `SKILL.md` size, 9 skills together | 240,466 to 147,874 characters (-38 %) | MEASURED (29/11/2026) |
 | Same, in tokens | about 75,100 to 46,200 | ESTIMÉ (3.2 characters per token, no tokenizer) |
 | Content kept by the shortening | 0 sentence lost (the detail moved to `references/`) | VÉRIFIÉ by script |
 | Trap cases, shortening review | 27 cases (3 per skill), 13 regressions found and corrected | MEASURED |

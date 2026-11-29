@@ -20,59 +20,59 @@ Règle : le texte légal se recopie depuis la source officielle du pays le jour 
 - **Royaume-Uni** (PECR) : consentement, ou « soft opt-in » pour un client ou une personne en négociation d'achat, produits similaires, refus offert à la collecte et dans chaque message (ESTIMÉ, ico.org.uk à relire) ; pied : celui de `flows-pret-a-coller.md` §0.6 avec nom légal, numéro Companies House et adresse.
 
 ## 3. Flows en allemand (même ordre, mêmes délais que `flows-pret-a-coller.md`)
-**D0. Confirmation d'inscription (double opt-in, transactionnel, délai 0)** — Betreff 1: « Bitte bestätigen Sie Ihre Anmeldung » · Betreff 2: « Nur noch ein Klick » · Vorschau: « Ohne Bestätigung senden wir Ihnen nichts. »
+**D0. Confirmation d'inscription (double opt-in, transactionnel, délai 0)** : Betreff 1: « Bitte bestätigen Sie Ihre Anmeldung » · Betreff 2: « Nur noch ein Klick » · Vorschau: « Ohne Bestätigung senden wir Ihnen nichts. »
 > Guten Tag <Vorname>,
 > bitte bestätigen Sie, dass Sie E-Mails von <Marke> erhalten möchten: <BESTÄTIGUNGSLINK>.
 > Wenn Sie sich nicht angemeldet haben, ignorieren Sie diese E-Mail einfach; Sie erhalten dann keine weiteren Nachrichten.
 
-**A1b. Versandbestätigung (transactionnel)** — Betreff 1: « Ihre Bestellung <Nummer> ist unterwegs » · Betreff 2: « Versendet: hier können Sie Ihr Paket verfolgen » · Vorschau: « Voraussichtliche Lieferung zwischen <Datum min> und <Datum max>. »
+**A1b. Versandbestätigung (transactionnel)** : Betreff 1: « Ihre Bestellung <Nummer> ist unterwegs » · Betreff 2: « Versendet: hier können Sie Ihr Paket verfolgen » · Vorschau: « Voraussichtliche Lieferung zwischen <Datum min> und <Datum max>. »
 > Guten Tag <Vorname>,
 > Ihre Bestellung wurde versendet. Sendungsverfolgung: <TRACKING-LINK>.
 > Voraussichtliche Lieferung: zwischen <Datum min> und <Datum max> (Werktage). Die Sendungsverfolgung kann bis zu <A_REMPLIR : 24 bis 48> Stunden brauchen, bis sie aktualisiert wird.
 > Fragen? Antworten Sie einfach auf diese E-Mail; wir melden uns innerhalb von <A_REMPLIR : 24> Stunden an Werktagen.
 > <Signatur MARQUE.md>
 
-**A2. Noch unterwegs (transactionnel)** — Betreff 1: « Ihr Paket ist noch unterwegs: der aktuelle Stand » · Betreff 2: « Kurzes Update zu Ihrer Lieferung »
+**A2. Noch unterwegs (transactionnel)** : Betreff 1: « Ihr Paket ist noch unterwegs: der aktuelle Stand » · Betreff 2: « Kurzes Update zu Ihrer Lieferung »
 > Guten Tag <Vorname>,
 > Ihr Paket ist noch nicht angekommen, liegt aber im angekündigten Zeitraum (bis <Datum max>). Letzter Status: <STATUS> (<Datum>). Sendungsverfolgung: <LINK>.
 > Ist es am <Datum max> noch nicht da, antworten Sie auf diese E-Mail: Wir kümmern uns darum und schlagen Ihnen innerhalb von <A_REMPLIR : 24> Stunden an Werktagen eine Lösung vor.
 
 **A3. Abgebrochener Kauf (marketing, double opt-in confirmé seulement ; 1 h puis 25 h)**
-1 (1 h) — Betreff: « Ihre Bestellung ist noch nicht abgeschlossen » / « <Vorname>, es fehlt nur noch ein Schritt » · Vorschau: « Ihre Auswahl ist gespeichert. »
+1 (1 h) : Betreff: « Ihre Bestellung ist noch nicht abgeschlossen » / « <Vorname>, es fehlt nur noch ein Schritt » · Vorschau: « Ihre Auswahl ist gespeichert. »
 > Guten Tag <Vorname>,
 > Sie haben <Produkt> ausgewählt, die Zahlung wurde aber nicht abgeschlossen. Ihre Auswahl ist gespeichert: <LINK>.
 > Noch unsicher? Die Frage, die uns am häufigsten gestellt wird: <A_REMPLIR : Einwand Nr. 1 der Zielgruppenstudie, Antwort in 2 Sätzen, mit Beleg>.
 > Lieferung: <Lieferzeit>. Rücksendung: <SICHERE FORMULIERUNG aus sav-retours-litiges.md §3, übersetzt und geprüft>.
-2 (25 h) — Betreff: « Noch eine Frage vor der Bestellung? » / « <Produkt>: was unsere Kunden sagen »
+2 (25 h) : Betreff: « Noch eine Frage vor der Bestellung? » / « <Produkt>: was unsere Kunden sagen »
 > Guten Tag <Vorname>,
 > <BELEG: Bewertung eines Käufers DIESES Shops, mit Zustimmung, oder gemessene Tatsache>.
 > Ihr Warenkorb ist noch da: <LINK>. Wenn Sie etwas zögern lässt (Größe, Lieferzeit, Material), antworten Sie hier: Ein Mensch liest Ihre Nachricht.
 > <A_REMPLIR : Rabatt aus OFFRE.md « Relances » oder diesen Satz löschen>
 
 **A6. Willkommen (double opt-in confirmé ; 0 h puis 49 h)**
-1 — Betreff: « Willkommen bei <Marke> » / « So funktioniert <Marke> » · Vorschau: « Drei Dinge, die Sie vor der Bestellung wissen sollten. »
+1 : Betreff: « Willkommen bei <Marke> » / « So funktioniert <Marke> » · Vorschau: « Drei Dinge, die Sie vor der Bestellung wissen sollten. »
 > Guten Tag <Vorname>,
 > danke für Ihre Anmeldung. Drei Dinge über <Marke>:
 > 1. Was wir verkaufen und für wen: <A_REMPLIR : ein Satz aus der Studie>.
 > 2. Wie wir liefern: <gemessene Lieferzeit>, mit Sendungsverfolgung.
 > 3. Wenn es nicht passt: <SICHERE FORMULIERUNG Rücksendung>.
 > Zum Sortiment: <LINK>. Abmelden können Sie sich jederzeit (Link unten).
-2 (49 h) — Betreff: « Die Frage, die wir am häufigsten hören »
+2 (49 h) : Betreff: « Die Frage, die wir am häufigsten hören »
 > Guten Tag <Vorname>, die meisten Kunden fragen sich: <Einwand Nr. 1>. Kurz gesagt: <Antwort + Beleg>. <LINK PRODUKT oder FAQ>.
 
-**A4. Nach dem Kauf (client existant)** — Betreff: « So haben Sie lange Freude an <Produkt> » / « 3 Tipps für den Start »
+**A4. Nach dem Kauf (client existant)** : Betreff: « So haben Sie lange Freude an <Produkt> » / « 3 Tipps für den Start »
 > Guten Tag <Vorname>, Ihr <Produkt> ist angekommen. Damit es lange hält: <TIPP 1 geprüft>, <TIPP 2 geprüft>, <TIPP 3 geprüft>. Ein Problem bei der Lieferung? Antworten Sie hier, bevor Sie etwas zurücksenden.
 
-**A5. Bewertung (client existant ; même message pour tous)** — Betreff: « Ihre Meinung hilft uns und den nächsten Kunden » / « Wie gefällt Ihnen <Produkt>? »
+**A5. Bewertung (client existant ; même message pour tous)** : Betreff: « Ihre Meinung hilft uns und den nächsten Kunden » / « Wie gefällt Ihnen <Produkt>? »
 > Guten Tag <Vorname>, Sie nutzen <Produkt> seit einigen Tagen. Erzählen Sie uns in einer Minute, wie es Ihnen gefällt: <LINK BEWERTUNG>. Wir veröffentlichen alle Bewertungen, gute wie weniger gute. <HINWEIS ZUR PRÜFUNG DER BEWERTUNGEN aus der Rechtsseite>. Ein Problem? Schreiben Sie uns zuerst an <Kontakt>, wir finden eine Lösung.
 
 ## 4. Réponses SAV en allemand (cas de `sav-scripts-pret-a-coller.md`, même numéro)
-**1. Wo ist mein Paket** — Guten Tag <Vorname>, Ihre Bestellung vom <Datum> ist unterwegs: <Status>, zuletzt aktualisiert am <Datum>. Sendungsverfolgung: <Link>. Der angekündigte Lieferzeitraum läuft bis <Datum max>; ist das Paket dann nicht da, antworten Sie auf diese Nachricht und wir schlagen Ihnen innerhalb eines Werktags eine Lösung vor.
-**2. Verspätung** — Guten Tag <Vorname>, Sie haben recht: Ihr Paket sollte bis <Datum max> ankommen, und das ist nicht passiert. Letzter Status: <Status>. Neue Schätzung: <Datum> (oder: wir kennen noch kein neues Datum). Sie können wählen: weiter warten oder eine vollständige Erstattung: <A_DÉCIDER>. Ohne Antwort verfolgen wir das Paket weiter und schreiben Ihnen am <Datum>.
-**6. Beschädigt oder nicht wie beschrieben** — Guten Tag <Vorname>, das tut uns leid; so soll keine Lieferung ankommen. Können Sie uns ein Foto des Artikels und der Verpackung schicken? Danach schlagen wir Ihnen vor: <A_DÉCIDER : Ersatz, Erstattung, ohne Rücksendung wenn diese mehr kostet als der Artikel>.
-**7. Größe, Passform oder Produktfrage n°1 de l'étude** — Guten Tag <Vorname>, danke für Ihre Nachricht. An unserem gemessenen Muster entspricht <Größe oder Merkmal> <Maße>. Nach Ihren Angaben (<Angaben des Kunden>) empfehlen wir <Größe oder Lösung>. Möchten Sie lieber zurücksenden, so geht es: <Link oder Widerruf>.
-**8. Widerruf oder Rücksendung** — Guten Tag <Vorname>, wir haben Ihren Widerruf vom <Datum> erhalten. So geht es weiter: 1) <Schritt des Kunden>, 2) Rücksendeadresse: <Adresse>, 3) Rücksendekosten: <wer zahlt, laut AGB und Widerrufsbelehrung>, 4) Erstattung innerhalb von 14 Tagen nach Eingang des Widerrufs; wir dürfen sie zurückhalten, bis die Ware bei uns ist oder Sie den Versand nachweisen. Bitte bewahren Sie den Versandbeleg auf.
-**11. Zoll oder Steuer bei Lieferung verlangt** — Guten Tag <Vorname>, danke für den Hinweis. Laut unserer Bestellbestätigung waren <Zoll und Steuern im Preis enthalten / nicht enthalten, Satz aus OFFRE.md>. Schicken Sie uns bitte das Foto des Zahlungsbelegs; wir antworten bis <Datum> mit <A_DÉCIDER : Erstattung des Betrags oder Erklärung>.
+**1. Wo ist mein Paket** : Guten Tag <Vorname>, Ihre Bestellung vom <Datum> ist unterwegs: <Status>, zuletzt aktualisiert am <Datum>. Sendungsverfolgung: <Link>. Der angekündigte Lieferzeitraum läuft bis <Datum max>; ist das Paket dann nicht da, antworten Sie auf diese Nachricht und wir schlagen Ihnen innerhalb eines Werktags eine Lösung vor.
+**2. Verspätung** : Guten Tag <Vorname>, Sie haben recht: Ihr Paket sollte bis <Datum max> ankommen, und das ist nicht passiert. Letzter Status: <Status>. Neue Schätzung: <Datum> (oder: wir kennen noch kein neues Datum). Sie können wählen: weiter warten oder eine vollständige Erstattung: <A_DÉCIDER>. Ohne Antwort verfolgen wir das Paket weiter und schreiben Ihnen am <Datum>.
+**6. Beschädigt oder nicht wie beschrieben** : Guten Tag <Vorname>, das tut uns leid; so soll keine Lieferung ankommen. Können Sie uns ein Foto des Artikels und der Verpackung schicken? Danach schlagen wir Ihnen vor: <A_DÉCIDER : Ersatz, Erstattung, ohne Rücksendung wenn diese mehr kostet als der Artikel>.
+**7. Größe, Passform oder Produktfrage n°1 de l'étude** : Guten Tag <Vorname>, danke für Ihre Nachricht. An unserem gemessenen Muster entspricht <Größe oder Merkmal> <Maße>. Nach Ihren Angaben (<Angaben des Kunden>) empfehlen wir <Größe oder Lösung>. Möchten Sie lieber zurücksenden, so geht es: <Link oder Widerruf>.
+**8. Widerruf oder Rücksendung** : Guten Tag <Vorname>, wir haben Ihren Widerruf vom <Datum> erhalten. So geht es weiter: 1) <Schritt des Kunden>, 2) Rücksendeadresse: <Adresse>, 3) Rücksendekosten: <wer zahlt, laut AGB und Widerrufsbelehrung>, 4) Erstattung innerhalb von 14 Tagen nach Eingang des Widerrufs; wir dürfen sie zurückhalten, bis die Ware bei uns ist oder Sie den Versand nachweisen. Bitte bewahren Sie den Versandbeleg auf.
+**11. Zoll oder Steuer bei Lieferung verlangt** : Guten Tag <Vorname>, danke für den Hinweis. Laut unserer Bestellbestätigung waren <Zoll und Steuern im Preis enthalten / nicht enthalten, Satz aus OFFRE.md>. Schicken Sie uns bitte das Foto des Zahlungsbelegs; wir antworten bis <Datum> mit <A_DÉCIDER : Erstattung des Betrags oder Erklärung>.
 Règles : prénom ou « Guten Tag » sans prénom si inconnu ; jamais « Sehr geehrte Damen und Herren » quand le nom est connu ; signature = prénom + marque.
 
 ## 5. Contrôle de collage (allemand)

@@ -2,7 +2,7 @@
 
 Les §1 à §9 décrivent le régime de l'UE (et donc de la France). Pour le Royaume-Uni, les États-Unis, le Canada, l'Australie, la Suisse et les autres marchés : §10. Le marché visé est un paramètre du projet (`parametres-projet.md`).
 
-À charger pour tout nouveau produit, avant la fiche produit (porte des red flags), la page et la pub, et pour « produit réglementé ? », « je peux vendre ça ? », « il faut quels papiers ? ». Rédigé le 2026-11-28 (vérification Opus, test de généricité). Pas un conseil juridique : la source officielle se relit avant usage, et tout point ESTIMÉ ou HYPOTHÈSE se fait trancher (fournisseur, éco-organisme, juriste) avant l'ouverture. Socle commun à tout produit (vendeur responsable, GPSR, rétractation, frais à la porte) : `legal-vente-fr.md` §1 à §4 ; mots et allégations : `copy/mots-fr.md` ; refus : `pratiques-refusees.md`.
+À charger pour tout nouveau produit, avant la fiche produit (porte des red flags), la page et la pub, et pour « produit réglementé ? », « je peux vendre ça ? », « il faut quels papiers ? ». Rédigé le 2026-11-28 (vérification indépendante, test de généricité). Pas un conseil juridique : la source officielle se relit avant usage, et tout point ESTIMÉ ou HYPOTHÈSE se fait trancher (fournisseur, éco-organisme, juriste) avant l'ouverture. Socle commun à tout produit (vendeur responsable, GPSR, rétractation, frais à la porte) : `legal-vente-fr.md` §1 à §4 ; mots et allégations : `copy/mots-fr.md` ; refus : `pratiques-refusees.md`.
 
 ## 0. La règle d'action, pour tout type
 1. Classer le produit dans UNE ligne du tableau §1 (deux lignes possibles : prendre la plus stricte).

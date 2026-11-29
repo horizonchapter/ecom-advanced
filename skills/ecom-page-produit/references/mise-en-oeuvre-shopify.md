@@ -1,6 +1,6 @@
 # Mise en œuvre dans Shopify : natif, code ou appli
 
-Version 0.16.0, 2026-11-28 (historique : `CHANGELOG.md`), à partir de la relecture de l'agent boutique-shopify. Étiquettes (échelle commune des 3 skills) : « VÉRIFIÉ (code Dawn, 28/11/2026) » = lu par lui dans le code de Dawn sur GitHub (section du produit ; adresse dans `SOURCES.md`) ; « HYPOTHÈSE (source secondaire) » = vu par lui en résultats de recherche, page non ouverte, à vérifier dans l'éditeur ; HYPOTHÈSE = à vérifier dans l'éditeur. L'intégrateur n'a rien revérifié lui-même : revérifier avant de citer.
+Version 0.16.0, 2026-11-28 (historique : `CHANGELOG.md`), à partir d'une relecture interne. Étiquettes (échelle commune des 3 skills) : « VÉRIFIÉ (code Dawn, 28/11/2026) » = lu dans le code de Dawn sur GitHub (section du produit ; adresse dans `SOURCES.md`) ; « HYPOTHÈSE (source secondaire) » = vu par lui en résultats de recherche, page non ouverte, à vérifier dans l'éditeur ; HYPOTHÈSE = à vérifier dans l'éditeur. L'intégrateur n'a rien revérifié lui-même : revérifier avant de citer.
 
 ## 1. Règles de base
 - Travailler dans une COPIE du thème (Thèmes > Dupliquer), jamais sur le thème en ligne. Mesures, captures et note se prennent sur l'aperçu de cette copie. Une maquette HTML sert au texte seulement.

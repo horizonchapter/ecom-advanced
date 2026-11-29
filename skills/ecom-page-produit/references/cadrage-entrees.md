@@ -16,7 +16,7 @@ Les pages qui vendent : la fiche d'abord, puis la boutique. Une ligne = une règ
 - Entrée qui manque : `[À COMPLÉTER]` en tête avec le skill qui la produit ; aucune étude = l'étude d'abord ; aucun OFFRE.md = aucun prix inventé ; page existante : notée, corrigée, jamais réécrite de zéro.
 
 ## Copie du thème, captures, entrées
-- **Copie du thème** : faite par le propriétaire ou l'agent boutique-shopify ; thème gratuit officiel lu dans le STATE de la boutique (`references/mise-en-oeuvre-shopify.md` §1).
+- **Copie du thème** : faite par le propriétaire ou un agent ou prestataire Shopify ; thème gratuit officiel lu dans le STATE de la boutique (`references/mise-en-oeuvre-shopify.md` §1).
 - **Captures sous mot de passe** : outil du connecteur Shopify sur la copie, sinon aperçu ou captures du propriétaire, sinon « mesure non faite », critère perdu (`references/premier-ecran.md`).
 - **Entrées** (dernière version datée, date citée) : ETUDE-CIBLE, OFFRE.md, MARQUE.md, FICHE-PRODUIT, fiche technique, délai, plafonds, DECISIONS.md, retours.md, `administratif/MON-ENTREPRISE.md`.
 - Fichier amont ancien ou absent : lu par le nom de ses sections, la décision datée la plus récente gagne (`references/arbitrage-et-preparation.md` §6).
