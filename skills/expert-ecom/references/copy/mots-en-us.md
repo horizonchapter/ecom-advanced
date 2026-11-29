@@ -17,7 +17,7 @@ Lu par tout skill qui écrit un texte public pour une boutique qui vend aux Éta
 - Preuve : nombre réel d'avis, photo de client réelle, « as seen in » seulement avec l'article réel.
 
 ## 3. Mots creux (à couper)
-revolutionary, game-changer, premium quality sans preuve, best-in-class, must-have, elevate, unleash, seamless, effortless, « Introducing... » ; tics d'IA (triplets d'adjectifs, tirets longs en série). Passer un contrôle anti-style-IA (skill optionnel filtre-ia, si installé) sur tout texte public.
+revolutionary, game-changer, premium quality sans preuve, best-in-class, must-have, elevate, unleash, seamless, effortless, « Introducing... » ; tics d'IA (triplets d'adjectifs, tirets longs en série). Passer un contrôle anti-style-IA (skill optionnel filtre-ia, si installé : https://github.com/horizonchapter/filtre-ia) sur tout texte public.
 
 ## 4. Mots juridiquement risqués aux États-Unis (à n'écrire qu'avec la preuve)
 | Mot ou pratique | Règle et risque | Ce qu'on écrit |

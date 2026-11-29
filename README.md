@@ -136,7 +136,7 @@ Neuf skills Claude pour faire tourner une boutique e-commerce de A à Z, pour n'
 
 ## ✦ See also
 
-[clearmind](https://github.com/horizonchapter/clearmind) · [decision-business](https://github.com/horizonchapter/decision-business) · [design-horizon](https://github.com/horizonchapter/design-horizon) · [publication-sure](https://github.com/horizonchapter/publication-sure) · filtre-ia
+[clearmind](https://github.com/horizonchapter/clearmind) · [decision-business](https://github.com/horizonchapter/decision-business) · [design-horizon](https://github.com/horizonchapter/design-horizon) · [publication-sure](https://github.com/horizonchapter/publication-sure) · [filtre-ia](https://github.com/horizonchapter/filtre-ia)
 
 ## ✦ License
 
